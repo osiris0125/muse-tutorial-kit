@@ -1,0 +1,189 @@
+{
+  "lastUpdated": "2026-12-11",
+  "siteUrl": "https://muse-tutorial-kit.pages.dev",
+  "sources": [
+    "X (Twitter)",
+    "小紅書 / 中文社群",
+    "GitHub / 實測部落格",
+    "YouTube / Reddit"
+  ],
+  "items": [
+    {
+      "id": "2026-12-11-01",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "使用技巧",
+      "title": "讓 Muse 接管整個任務迴圈（Own the Loop, Not the Task）",
+      "summary": "進階玩家分享不要把 Muse 當成逐步敲指令的聊天機器人，而是把完整後勤交給它：提供目標、授權資料來源（行事曆／信箱）、明訂不可越權行為（付款／取消／對外發信必須核准），讓它在 Secure VM 內持續追蹤並只在需要決策時通知你。",
+      "tags": ["終點句", "背景執行", "工作流"],
+      "image": "./assets/images/topic-muse-image.webp",
+      "url": "https://x.com/chhddavid/article/2103742380872515914"
+    },
+    {
+      "id": "2026-12-11-02",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "資安與個人化",
+      "title": "13 個 X 社群熱傳的 Muse 實戰技巧：改寫 Soul 檔、關掉預設訓練與 Stripe Link 單次卡",
+      "summary": "彙整多篇 X 與 YouTube 實測：從頭像設定找到 Soul 人格檔進行客製、絕不直接貼密碼與信用卡進對話框（改走 Credential Store 與 Stripe Link 單次虛擬卡），並建議第一時間在隱私設定關閉預設以互動資料進行模型訓練。",
+      "tags": ["Soul 檔", "Stripe Link", "隱私設定"],
+      "image": "./assets/images/cover-01-prompting.webp",
+      "url": "https://x.com/mvanhorn/article/2105068666257915957"
+    },
+    {
+      "id": "2026-12-11-03",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "連接器",
+      "title": "Muse for Small Business 六大商業設定守則：先唯讀、保持草稿審核與極簡授權",
+      "summary": "針對 Muse 整合 Shopify、QuickBooks、Stripe、Slack、Klaviyo 與 Meta 廣告帳戶，社群建議初期先給信箱唯讀權限、維持不可逆動作人工核准、單一任務只開必要連接器，並每週檢查 Activity Log 清理錯誤記憶。",
+      "tags": ["Small Business", "Shopify", "權限控管"],
+      "image": "./assets/images/cover-02-security.webp",
+      "url": "https://x.com/JulianGoldieSEO/article/2106052919456125054"
+    },
+    {
+      "id": "2026-12-11-04",
+      "date": "2026-12-11",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "實測釐清：Muse App 對話貼上自訂流程可觸發「對話內暫存技能」，但官方永久 SKILL.md 僅限 Muse Code",
+      "summary": "aiagentslibrary 實測指出：官方文件尚未開放消費者版 Muse App 永久安裝外部 SKILL.md，但將結構化流程貼入對話時，Muse 可能主動詢問是否存為可重用工作流（例如 social-media-analytics）；開發者版 Muse Code CLI 則完整支援標準 SKILL.md。",
+      "tags": ["SKILL.md", "Muse Code", "實測驗證"],
+      "image": "./assets/images/cover-04-skillmd.webp",
+      "url": "https://www.aiagentslibrary.com/blog/meta-muse-skills"
+    },
+    {
+      "id": "2026-12-11-05",
+      "date": "2026-12-11",
+      "source": "GitHub / 實測部落格",
+      "category": "使用技巧",
+      "title": "用「Show all URLs you have visited in the last week」稽核 Muse 的網路研究來源",
+      "summary": "eesel AI 實測說明 Meta Muse 預設不會像 Perplexity 自動在每句附上行內註腳，但可直接在對話下達指定指令調出瀏覽器訪問紀錄作為查核軌跡，也非常適合用來長期追蹤競品價格頁或官方公告變動。",
+      "tags": ["網頁研究", "來源稽核", "監控追蹤"],
+      "image": "./assets/images/cover-05-resources.webp",
+      "url": "https://www.eesel.ai/blog/meta-muse-for-research"
+    },
+    {
+      "id": "2026-12-11-06",
+      "date": "2026-12-11",
+      "source": "YouTube / Reddit",
+      "category": "新功能",
+      "title": "Meta Connect 2026 即時語音＋背景併行：邊聊邊讓 VM 跑比價與報價單整理",
+      "summary": "社群整理 30 個實戰技巧：結合即時語音對話（Realtime Voice）後，使用者可以在通話中請 Muse 開始於背景蒐集報價或查庫存，同時繼續針對其他話題對話而不中斷雲端背景任務。",
+      "tags": ["Realtime Voice", "背景任務", "生活應用"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://www.youtube.com/watch?v=chfme4-jQVY"
+    },
+    {
+      "id": "2026-12-11-07",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "Skill",
+      "title": "X 社群整理 12 月最新可攜式 Muse Workflow Skill 與兩階段規劃 Harness",
+      "summary": "Chris Pirillo 等創作者分享社群整理的可攜式工作流技能目錄、Markdown 提示詞包、以及專為 Meta Muse 設計的兩階段規劃與建置 Harness，協助快速將散落流程模組化。",
+      "tags": ["Workflow Skills", "Prompt Pack", "社群資源"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://x.com/ChrisPirillo/status/2128712926139933161"
+    },
+    {
+      "id": "2026-12-11-08",
+      "date": "2026-12-11",
+      "source": "小紅書 / 中文社群",
+      "category": "使用技巧",
+      "title": "中文社群聚焦：區分「Muse Spark 模型」與「Muse 代理 App」、以及與 Hermes Agent 工作流對照",
+      "summary": "小紅書技術筆記討論如何把 Hermes Agent 改造成 Muse 式個人代理工作流，而中文評測（Penchan、AINovaTools）亦特別提醒新手先分清 meta.ai（免費使用 Muse Spark 聊天生圖）與 muse.ai（帶 Secure VM 雲端電腦的個人代理 App），並先以唯讀權限開始測試。",
+      "tags": ["小紅書", "Hermes對照", "Muse Spark"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://www.xiaohongshu.com/discovery/item/6ae31f3a000000000d031426"
+    },
+    {
+      "id": "2026-12-11-09",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "Skill",
+      "title": "Muse Code Beta 技術解析：事件日誌斷點續傳與 `/plan`、`/grill`、`/goal` 三大內建技能",
+      "summary": "Marktechpost 於 X 整理 Meta AI 釋出的 Muse Code 終端代理機制：採用唯附事件日誌（Append-only Event Log）記錄每次模型呼叫與工具核准，當機可精準斷點續傳；並內建 `/plan`（審批規劃）、`/grill`（壓力測試方案）、`/goal`（長程目標完成）三項核心指令。",
+      "tags": ["Muse Code", "/plan", "斷點續傳"],
+      "image": "./assets/images/cover-04-skillmd.webp",
+      "url": "https://x.com/Marktechpost/status/2085098231965585908"
+    },
+    {
+      "id": "2026-12-11-10",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "新功能",
+      "title": "Muse Spark 1.1 → 1.3 版本實戰整理：腳本與點擊擇優、不可逆動作雙向確認降 25% Token 消耗",
+      "summary": "X 社群梳理 Muse Spark 家族演進：1.1 版支援 100 萬上下文與多子代理分工並自動判斷「跑腳本」或「點畫面」何者更快；1.2 版專精端到端程式與長程自主研究；1.3 版在指令模糊時主動反問並在不可逆操作前確認，內部對照減少約 20% 工具呼叫與 25% Token 用量。",
+      "tags": ["Muse Spark 1.3", "省Token", "多子代理"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://x.com/cv_usk/article/2106633974454038811"
+    },
+    {
+      "id": "2026-12-11-11",
+      "date": "2026-12-11",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Meta 官方發布 Muse Ember 1.1：長文本提速 3.8 倍、降價 30%，示範 Wonder 規劃＋Ember 子代理執行",
+      "summary": "Meta 開發者部落格正式於 Muse Code 與 Meta Model API 推出 muse-ember-1.1（輸入 $0.07／快取 $0.002／輸出 $0.35 每百萬 tokens，1M 上下文無長文本加價，12 月 15 日前限時免費）。透過稀疏注意力在 675K tokens 的萬張照片索引檢索中首答縮短至 12–14 秒（較 1.0 快約 3.8 倍），官方 Cookbook 亦示範高階模型規劃搭配 16 個 Ember 1.1 子代理並行處理可省下 75%～96% 成本。",
+      "tags": ["Muse Ember 1.1", "子代理降本", "Meta Model API"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+    },
+    {
+      "id": "2026-12-11-12",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "使用技巧",
+      "title": "Artificial Analysis 實測 Muse Ember 1.1：Coding Agent 跑分 46 反超 Wonder，但須防 24.2% 幻覺率",
+      "summary": "獨立評測 Artificial Analysis 於 X 公布實測：Muse Ember 1.1（max）在 Intelligence Index 達 41 分、於 Muse Code 的 Coding Agent Index v2.1 拿下 46 分（微幅領先 Muse Wonder 的 44 分），單任務成本約 $0.08（Wonder 約 $7.59）；但純知識準確度為 25.0%、幻覺率升至 24.2%，社群實戰建議由 Wonder 擔任編排規劃、Ember 1.1 負責邊界明確的程式與工具子任務。",
+      "tags": ["Muse Ember 1.1", "Benchmark", "模型分工"],
+      "image": "./assets/images/topic-ember-model.webp",
+      "url": "https://x.com/ArtificialAnlys/status/2130340799162560698"
+    },
+    {
+      "id": "2026-12-11-13",
+      "date": "2026-12-11",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源技能 muse-chat-relay：用 /relay 將長對話無損交接至全新 Side Chat 並自動回讀驗證",
+      "summary": "針對 Muse 新建 Side Chat 預設零對話歷史的痛點，開發者 inuro 開源 muse-chat-relay（安裝於 ~/workspace/custom-skills/relay/）。輸入 /relay 後會先從原始檔案核實狀態、產出固定 9 段式交接筆記，建立新 Side Chat 送出後再執行 chat.read_messages 回讀檢查是否遭截斷，並支援 add-on relay 增量同步。",
+      "tags": ["SKILL.md", "Side Chat", "工作流交接"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://github.com/inuro/muse-chat-relay"
+    },
+    {
+      "id": "2026-12-11-14",
+      "date": "2026-12-11",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "Muse Image 代理式生圖實戰庫：可驗證 QR Code、局部精準編修與多圖參考 Prompt 範本",
+      "summary": "imagineVid 於 GitHub 整理具來源考證的 Muse Image 提示詞與工作流指南，收錄 6 大應用類型（搜尋與程式驅動生圖、保留原圖構圖的局部修改、多圖參考一致性、海報排版等），示範善用變數占位符（如 [BRAND]）重複套用，讓模型自動寫程式與聯網查證後產出高精度圖像。",
+      "tags": ["Muse Image", "Prompt範本", "多圖合成"],
+      "image": "./assets/images/topic-muse-image.webp",
+      "url": "https://github.com/imagineVid/Awesome-muse-image-prompts-and-skills"
+    },
+    {
+      "id": "2026-12-11-15",
+      "date": "2026-12-11",
+      "source": "GitHub / 實測部落格",
+      "category": "連接器",
+      "title": "Muse 官方核心操作詳解：匯入他牌 AI 記憶壓縮檔、@muse.ai 信箱安全邊界與 Spaces／Mac 權限控管",
+      "summary": "XiaoHu.AI 深度拆解 Meta 官方 Muse 指南：可於 Settings > Data Controls > Import memory 上傳他牌 AI 匯出壓縮檔快速承接記憶；Spaces 可自訂頁面並依平日／週末切換版面；Muse Mail（@muse.ai）可由已驗證個人信箱轉寄任務，但嚴禁寄送密碼、驗證碼或金融卡資訊；Mac 版則可針對個別 App 分級設定唯讀或互動權限。",
+      "tags": ["Muse Mail", "Spaces", "Mac權限"],
+      "image": "./assets/images/cover-02-security.webp",
+      "url": "https://xiaohu.ai/en/article/muse-guide-official-basics"
+    },
+    {
+      "id": "2026-12-11-16",
+      "date": "2026-12-11",
+      "source": "X (Twitter)",
+      "category": "新功能",
+      "title": "Meta Muse 官方宣布正式開放歐盟 27 國使用，持續擴大個人 AI 代理可用地區",
+      "summary": "Meta Muse 官方帳號於 2026 年 12 月 7 日宣布正式在歐盟 27 個成員國開放使用（muse.ai），接續美國、加拿大、日本、新加坡、澳洲、巴西與英國之後，進一步擴大跨區代理服務與在地合規覆蓋。",
+      "tags": ["歐盟上線", "官方公告", "可用地區"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://x.com/Muse/status/2129940740986098044"
+    }
+  ]
+}
+

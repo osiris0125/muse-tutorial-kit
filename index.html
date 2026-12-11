@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSE 教學誌｜Meta Muse 繁體中文實戰手冊與社群情報站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Merriweather:ital,wght@0,700;0,900;1,700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Color Psychology: Pure Editorial Paper (#FFFFFF) + Calm Charcoal Ink (#141820) + Trust Cobalt (#0A4DA8) */
+      --bg: #ffffff;
+      --bg-subtle: #f7f8fa;
+      --bg-hover: #f0f3f8;
+      --ink: #111318;
+      --ink-body: #2c323d;
+      --ink-muted: #667085;
+      --ink-faint: #98a2b3;
+      --hairline: #e4e7ec;
+      --hairline-strong: #d0d5dd;
+      --accent: #0a4da8;
+      --accent-hover: #083c85;
+      --accent-soft: #eef4fc;
+      --signal-warn: #9a3412;
+      --signal-warn-bg: #fff7ed;
+      --signal-danger: #991b1b;
+      --signal-danger-bg: #fef2f2;
+      --code-bg: #121722;
+      --code-bar: #1a2130;
+      --code-fg: #e5e9f0;
+      --font-serif: "Merriweather", Georgia, "Noto Sans TC", serif;
+      --font-sans: "Inter", "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+      --max-wide: 1200px;
+      --max-read: 720px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+    a:hover { color: var(--accent); }
+
+    .prose a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+    .prose a:hover { color: var(--accent-hover); }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--bg-subtle);
+      color: var(--ink);
+      padding: 0.14em 0.38em;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+    }
+
+    pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.62;
+      background: var(--code-bg);
+      color: var(--code-fg);
+      padding: 1.05rem 1.2rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    pre code {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    /* 1. Top Announcement Bar */
+    .announce-bar {
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.4;
+      padding: 0.55rem 2.5rem;
+      text-align: center;
+      position: relative;
+    }
+    .announce-bar a, .announce-bar button.announce-link {
+      color: #ffffff;
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .announce-close {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.25rem;
+    }
+    .announce-close:hover { color: #ffffff; }
+
+    /* 2. Editorial Masthead & Dual-row Header */
+    .site-header {
+      border-bottom: 1px solid var(--hairline);
+      background: var(--bg);
+    }
+    .header-top {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 1.05rem 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-left { display: flex; align-items: center; gap: 0.75rem; }
+    .search-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: none;
+      border: none;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 0.3rem 0.2rem;
+    }
+    .search-trigger:hover { color: var(--accent); }
+    .search-trigger kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline-strong);
+      padding: 0.08rem 0.35rem;
+      border-radius: 3px;
+    }
+
+    .masthead {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.1rem;
+    }
+    .masthead-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.1;
+      cursor: pointer;
+    }
+    .masthead-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    #top-date-label { white-space: nowrap; }
+
+    .header-right {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-text-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 0.3rem 0;
+    }
+    .header-text-btn:hover { color: var(--accent); }
+    .btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 0;
+      padding: 0.52rem 1rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .btn-solid:hover { background: var(--accent-hover); color: #ffffff; text-decoration: none; }
+
+    .header-nav-wrap {
+      border-top: 1px solid var(--hairline);
+      position: relative;
+    }
+    .header-nav {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .nav-item {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.72rem 0.1rem;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-body);
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+      white-space: nowrap;
+    }
+    .nav-item:hover { color: var(--accent); }
+    .nav-item.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .nav-more-wrap { position: relative; }
+    .nav-more-menu {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 220px;
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: 0 12px 28px rgba(17, 19, 24, 0.08);
+      display: none;
+      flex-direction: column;
+      z-index: 60;
+      padding: 0.4rem 0;
+    }
+    .nav-more-menu.open { display: flex; }
+    .nav-more-menu button, .nav-more-menu a {
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 0.55rem 1rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-body);
+      cursor: pointer;
+    }
+    .nav-more-menu button:hover, .nav-more-menu a:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 820px) {
+      .header-top { grid-template-columns: auto 1fr auto; padding: 0.85rem 1rem; }
+      .search-trigger span, .search-trigger kbd, .header-text-btn { display: none; }
+      .masthead-title { font-size: 1.25rem; }
+      .header-nav { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; gap: 1.1rem; scrollbar-width: none; }
+      .header-nav::-webkit-scrollbar { display: none; }
+    }
+
+    /* 3. Common Editorial Helpers */
+    .main-shell { min-height: 70vh; }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    .wide-wrap {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem;
+    }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-top: 2px solid var(--ink);
+      padding-top: 0.75rem;
+      margin-bottom: 1.35rem;
+    }
+    .section-label {
+      font-family: var(--font-serif);
+      font-size: 0.88rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0;
+    }
+    .section-more {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .section-more:hover { text-decoration: underline; }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.45rem;
+    }
+    .meta-line {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 0.55rem;
+    }
+
+    .thumb-frame {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      margin-bottom: 0.85rem;
+    }
+    .thumb-frame img,
+    .thumb-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.28s ease;
+    }
+    .story-card:hover .thumb-frame img,
+    .story-card:hover .thumb-frame svg,
+    .feed-row:hover .thumb-frame img { transform: scale(1.02); }
+    .story-card { cursor: pointer; }
+    .story-card:hover .story-title { color: var(--accent); }
+    .story-title {
+      margin: 0 0 0.45rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.32;
+      transition: color 0.14s ease;
+    }
+    .story-excerpt {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 4. Front Page Asymmetric 3-Column Newspaper Hero */
+    .front-hero {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 2rem 1.25rem 2.5rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0;
+    }
+    .hero-col-lead {
+      padding-right: 1.65rem;
+      border-right: 1px solid var(--hairline);
+    }
+    .hero-col-lead .story-title {
+      font-size: clamp(1.55rem, 2.4vw, 2.05rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.6rem;
+    }
+    .hero-col-lead .story-excerpt {
+      font-size: 0.98rem;
+      -webkit-line-clamp: 3;
+    }
+
+    .hero-col-mid {
+      padding: 0 1.5rem;
+      border-right: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .hero-col-mid .story-card + .story-card {
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--hairline);
+    }
+    .hero-col-mid .story-title { font-size: 1.04rem; }
+
+    .hero-col-rail {
+      padding-left: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+    .rail-head {
+      font-family: var(--font-serif);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 0.25rem;
+    }
+    .rail-item {
+      display: grid;
+      grid-template-columns: 1fr 88px;
+      gap: 0.75rem;
+      align-items: start;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+    }
+    .rail-item:hover .rail-title { color: var(--accent); }
+    .rail-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .rail-thumb {
+      width: 88px;
+      height: 50px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .rail-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .rail-item:hover .rail-thumb img { transform: scale(1.03); }
+    .rail-more {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .rail-more:hover { text-decoration: underline; }
+
+    @media (max-width: 980px) {
+      .front-hero { grid-template-columns: 1fr; gap: 2rem; padding: 1.5rem 1.25rem; }
+      .hero-col-lead, .hero-col-mid, .hero-col-rail {
+        padding: 0;
+        border-right: none;
+      }
+      .hero-col-mid, .hero-col-rail {
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--hairline);
+      }
+    }
+
+    /* 5. 3-Column Guides Strip */
+    .guides-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+    .guides-grid-3 .story-card {
+      padding-right: 1.5rem;
+      padding-left: 1.5rem;
+      border-right: 1px solid var(--hairline);
+    }
+    .guides-grid-3 .story-card:first-child { padding-left: 0; }
+    .guides-grid-3 .story-card:last-child { padding-right: 0; border-right: none; }
+    .guides-grid-3 .story-title { font-size: 1.1rem; }
+
+    @media (max-width: 820px) {
+      .guides-grid-3 { grid-template-columns: 1fr; gap: 1.5rem; }
+      .guides-grid-3 .story-card { padding: 0 0 1.5rem; border-right: none; border-bottom: 1px solid var(--hairline); }
+      .guides-grid-3 .story-card:last-child { border-bottom: none; padding-bottom: 0; }
+    }
+
+    /* 6. Full-width Gray Band (Checklist + Starter Skill Quickband) */
+    .editorial-band {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 3rem 1.25rem;
+      margin: 0.75rem 0;
+    }
+    .band-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .band-inner h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+      color: var(--ink);
+      margin: 0 0 0.55rem;
+    }
+    .band-inner p {
+      color: var(--ink-muted);
+      margin: 0 auto 1.4rem;
+      max-width: 56ch;
+      font-size: 0.94rem;
+    }
+    .band-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0;
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 0;
+      padding: 0.5rem 1rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* 7. LATEST 2-Column Editorial Feed (NO Rounded Boxes!) */
+    .feed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .source-tabs { display: flex; flex-wrap: wrap; gap: 1.15rem; }
+    .source-tab {
+      background: none;
+      border: none;
+      padding: 0.25rem 0;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+    }
+    .source-tab:hover { color: var(--ink); }
+    .source-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    .inline-search {
+      width: 270px;
+      max-width: 100%;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      outline: none;
+    }
+    .inline-search:focus { border-color: var(--accent); }
+
+    .latest-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2.5rem;
+      row-gap: 0;
+    }
+    .feed-row {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .feed-thumb {
+      margin-bottom: 0.9rem;
+    }
+    .feed-row-top {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.4rem;
+    }
+    .feed-cat {
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .feed-title {
+      margin: 0 0 0.45rem;
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+    .feed-summary {
+      margin: 0 0 0.85rem;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .feed-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .feed-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .feed-link {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .feed-link:hover { text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .latest-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    /* 8. 720px Centered Single-Column Article View (aiposthub style) */
+    .article-wrap {
+      max-width: var(--max-read);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 3rem;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-bottom: 1.25rem;
+    }
+    .breadcrumb button {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .breadcrumb button:hover { text-decoration: underline; }
+
+    .article-header { margin-bottom: 1.75rem; }
+    .article-header h1 {
+      margin: 0.2rem 0 0.75rem;
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .article-lead {
+      font-size: 1.06rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin: 0 0 1.25rem;
+    }
+    .article-byline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+    .byline-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .hairline-btn {
+      background: var(--bg);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink);
+      padding: 0.36rem 0.78rem;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hairline-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .article-cover {
+      margin: 0 0 2rem;
+    }
+    .article-cover img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--hairline);
+      background: var(--bg-subtle);
+    }
+    .article-cover figcaption {
+      margin-top: 0.55rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+      font-style: italic;
+    }
+
+    .prose h2 {
+      margin: 2.25rem 0 0.85rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--hairline);
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .prose h3 {
+      margin: 1.5rem 0 0.55rem;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .prose p { margin: 0 0 1rem; }
+    .prose ul, .prose ol { margin: 0 0 1.1rem; padding-left: 1.4rem; }
+    .prose li { margin-bottom: 0.45rem; }
+
+    /* Editorial Table (No vertical borders, matches aiposthub) */
+    .ed-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0;
+    }
+    .ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+    .ed-table th {
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 0.7rem 0.85rem;
+      border-top: 1px solid var(--hairline-strong);
+      border-bottom: 1px solid var(--hairline-strong);
+      white-space: nowrap;
+    }
+    .ed-table td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+
+    /* Editorial Callout */
+    .ed-note {
+      border-left: 3px solid var(--accent);
+      background: var(--bg-subtle);
+      padding: 0.9rem 1.15rem;
+      margin: 1.25rem 0;
+      font-size: 0.92rem;
+    }
+    .ed-note.warn { border-left-color: var(--signal-warn); background: var(--signal-warn-bg); }
+    .ed-note.danger { border-left-color: var(--signal-danger); background: var(--signal-danger-bg); }
+
+    /* Clean Copy Block (0px corners, NO fake macOS dots) */
+    .copy-block {
+      margin: 1.15rem 0;
+      border: 1px solid var(--hairline-strong);
+      background: var(--code-bg);
+    }
+    .copy-block-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.95rem;
+      background: var(--code-bar);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .copy-action {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.24rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .copy-action:hover { background: var(--accent); border-color: var(--accent); }
+    .copy-action.copied { background: #047857; border-color: #047857; }
+
+    /* READ MORE 4-Column Footer Grid */
+    .read-more-wrap {
+      max-width: var(--max-wide);
+      margin: 0 auto;
+      padding: 0 1.25rem 3rem;
+    }
+    .read-more-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+    .read-more-grid .story-card {
+      padding: 0 1.15rem;
+      border-right: 1px solid var(--hairline);
+    }
+    .read-more-grid .story-card:first-child { padding-left: 0; }
+    .read-more-grid .story-card:last-child { padding-right: 0; border-right: none; }
+    .read-more-grid .story-title { font-size: 0.94rem; }
+    @media (max-width: 900px) {
+      .read-more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+      .read-more-grid .story-card { padding: 0; border-right: none; }
+    }
+    @media (max-width: 520px) {
+      .read-more-grid { grid-template-columns: 1fr; }
+    }
+
+    /* 9. Command Search Overlay (Ghost Sodo Search style) */
+    .search-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 19, 24, 0.56);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 9vh 1rem 1rem;
+      z-index: 900;
+    }
+    .search-backdrop.open { display: flex; }
+    .search-dialog {
+      width: min(640px, 100%);
+      background: var(--bg);
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      border: 1px solid var(--hairline-strong);
+    }
+    .search-dialog-head {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .search-dialog-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--ink);
+      background: transparent;
+    }
+    .search-results {
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .search-hit {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 0.85rem 1.15rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .search-hit:hover { background: var(--bg-subtle); }
+    .search-hit-kind {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .search-hit-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0.15rem 0;
+    }
+    .search-hit-desc {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* 10. Footer & Floating Pill */
+    .site-footer {
+      border-top: 1px solid var(--hairline);
+      padding: 2.5rem 1.25rem 3.5rem;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.82rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+    .footer-links button, .footer-links a {
+      background: none;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--ink-body);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .footer-links button:hover, .footer-links a:hover { color: var(--accent); }
+
+    .floating-pill {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.62rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(10, 77, 168, 0.28);
+      cursor: pointer;
+      z-index: 500;
+    }
+    .floating-pill:hover { background: var(--accent-hover); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 4.5rem;
+      transform: translate(-50%, 10px);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 0.58rem 1.15rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 950;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <div id="announce-bar" class="announce-bar">
+    <span>2026-12-11 更新｜新增 <strong>Muse Ember 1.1</strong> 降本實測、<code>muse-chat-relay</code> 與歐盟 27 國開放（共 16 筆動態）— <button class="announce-link" type="button" data-route="updates">立即查看</button></span>
+    <button id="announce-close" class="announce-close" type="button" aria-label="關閉公告">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="header-left">
+        <button id="open-search" class="search-trigger" type="button" aria-label="搜尋全站內容">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>搜尋指南與動態</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+      <div class="masthead">
+        <a class="masthead-title" href="#home" data-route="home">MUSE 教學誌</a>
+        <span class="masthead-sub">Meta Muse (muse.ai) 繁體中文實戰手冊 · <span id="top-date-label">2026-12-11</span></span>
+      </div>
+      <div class="header-right">
+        <button class="header-text-btn" type="button" data-route="guide-01">15 分鐘入門</button>
+        <button class="btn-solid" type="button" data-route="guide-04">Starter SKILL.md</button>
+      </div>
+    </div>
+
+    <div class="header-nav-wrap">
+      <nav class="header-nav" aria-label="主導覽列">
+        <button class="nav-item active" type="button" data-route="home">首頁</button>
+        <button class="nav-item" type="button" data-route="guide-01">01 快速入門</button>
+        <button class="nav-item" type="button" data-route="guide-02">02 連接器與資安</button>
+        <button class="nav-item" type="button" data-route="guide-03">03 Skill 與 CLI</button>
+        <button class="nav-item" type="button" data-route="guide-04">04 SKILL.md 規範</button>
+        <button class="nav-item" type="button" data-route="guide-05">05 精選資源庫</button>
+        <button class="nav-item" type="button" data-route="updates">社群實戰 (<span id="nav-updates-count">16</span>)</button>
+        <div class="nav-more-wrap">
+          <button id="nav-more-btn" class="nav-item" type="button" aria-expanded="false">More ▾</button>
+          <div id="nav-more-menu" class="nav-more-menu">
+            <button type="button" data-route="guide-00">00｜教學包雙軌路線圖</button>
+            <button type="button" data-route="md:./01_Muse_快速入門與使用方法.md">閱讀原始 01 Markdown</button>
+            <button type="button" data-route="md:./02_連接器_權限與實戰情境範例.md">閱讀原始 02 Markdown</button>
+            <button type="button" data-route="md:./03_Muse_Skill_安裝與使用教學.md">閱讀原始 03 Markdown</button>
+            <button type="button" data-route="md:./04_自製_SKILL_md_開發規範與範本.md">閱讀原始 04 Markdown</button>
+            <button type="button" data-route="md:./05_精選_Skill_資源庫與社群清單.md">閱讀原始 05 Markdown</button>
+            <button type="button" data-route="md:./06_社群最新實戰與更新日誌.md">閱讀原始 06 更新日誌</button>
+            <button type="button" data-route="md:./templates/my-first-skill/SKILL.md">檢視 Starter SKILL.md 原檔</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- ==================== VIEW 1: NEWSPAPER FRONT PAGE ==================== -->
+    <div id="view-home" class="view-section active">
+      <!-- 3-Column Asymmetric Newspaper Hero -->
+      <section class="front-hero" aria-label="頭版精選導覽">
+        <!-- Left 50%: Lead Story -->
+        <article class="hero-col-lead story-card" data-route="guide-00">
+          <div class="thumb-frame">
+            <img src="./assets/images/cover-lead-muse-vm.webp" alt="Meta Muse Secure VM 雲端工作站與代理架構視覺圖" loading="eager" decoding="async">
+          </div>
+          <span class="kicker">SPECIAL GUIDE · 雙軌實戰總覽</span>
+          <h1 class="story-title">Meta Muse 完整實戰手冊：從「問答聊天」升級為「24 小時雲端代理」</h1>
+          <p class="story-excerpt">
+            專為台灣使用者與開發者整理 <code>muse.ai</code> 與 <code>dev.meta.ai</code> 全套攻略：涵蓋 Muse Spark / Ember 模型分工、Secure VM 三層資安隔離、9 組一鍵複製終點句 Prompt 與 <code>SKILL.md</code> 開發規範。
+          </p>
+          <div class="meta-line">2026-12-11 — 15 分鐘上手路徑與開發者進階路線</div>
+        </article>
+
+        <!-- Middle 25%: 2 Stacked Focus Stories -->
+        <div class="hero-col-mid">
+          <article class="story-card" data-route="guide-01">
+            <div class="thumb-frame">
+              <img src="./assets/images/cover-01-prompting.webp" alt="Meta Muse 終點句指令與筆記規劃視覺圖" loading="eager" decoding="async">
+            </div>
+            <span class="kicker">01 · QUICKSTART</span>
+            <h2 class="story-title">告別逐句下令：改用「終點句」讓 Muse 接管整個任務迴圈</h2>
+            <p class="story-excerpt">內含 Gmail 待辦彙整、台灣電商筆電比價與台南親子 Space 規劃範本。</p>
+            <div class="meta-line">含 4 組一鍵複製公式 — 6 min read</div>
+          </article>
+
+          <article class="story-card" data-route="guide-02">
+            <div class="thumb-frame">
+              <img src="./assets/images/cover-02-security.webp" alt="Meta Muse Secure VM 與憑證隔離資安概念圖" loading="eager" decoding="async">
+            </div>
+            <span class="kicker">02 · CONNECTORS &amp; SECURITY</span>
+            <h2 class="story-title">台灣電商與 Google 連接器設定：三層資安架構與 6 大實戰腳本</h2>
+            <p class="story-excerpt">涵蓋 momo、PChome、Stripe Link 與 Remote MCP 權限把關守則。</p>
+            <div class="meta-line">含 6 組職場與比價 Prompt — 8 min read</div>
+          </article>
+        </div>
+
+        <!-- Right 25%: FEATURED Compact News Rail -->
+        <aside class="hero-col-rail" aria-label="精選社群快訊">
+          <div class="rail-head">FEATURED · 社群焦點</div>
+          <div id="hero-featured-rail"></div>
+          <button class="rail-more" type="button" data-route="updates">See all 16 updates →</button>
+        </aside>
+      </section>
+
+      <!-- 3-Column Guides Strip -->
+      <section class="wide-wrap" style="padding-top: 0;">
+        <div class="section-head">
+          <h2 class="section-label">SKILL &amp; DEVELOPER GUIDES · 技能與資源專欄</h2>
+          <button class="section-more" type="button" data-route="guide-05">查看完整資源庫 →</button>
+        </div>
+        <div class="guides-grid-3">
+          <article class="story-card" data-route="guide-03">
+            <div class="thumb-frame">
+              <img src="./assets/images/cover-03-cli.webp" alt="Muse Code CLI 終端開發環境視覺圖" loading="lazy" decoding="async">
+            </div>
+            <span class="kicker">03 · SKILL INSTALLATION</span>
+            <h3 class="story-title">個人版貼上法 vs Muse Code CLI：三種 Skill 安裝途徑與除錯速查</h3>
+            <p class="story-excerpt">釐清 <code>muse.ai</code> 暫存流程與 <code>muse skills</code> 永久安裝的差異，支援從 Claude / Codex 匯入。</p>
+            <div class="meta-line">含 Windows / macOS 安裝指令 — 7 min read</div>
+          </article>
+
+          <article class="story-card" data-route="guide-04">
+            <div class="thumb-frame">
+              <img src="./assets/images/cover-04-skillmd.webp" alt="模組化 SKILL.md 設計卡片概念圖" loading="lazy" decoding="async">
+            </div>
+            <span class="kicker">04 · AUTHORING &amp; TEMPLATE</span>
+            <h3 class="story-title">自製 <code>SKILL.md</code> 規範與「會議／週報整理」Starter 範本全文</h3>
+            <p class="story-excerpt">依據 <code>agentskills.io</code> 規格撰寫 frontmatter、防幻覺護欄，並通過 4 步冷啟動測試。</p>
+            <div class="meta-line">開箱即用 79 行繁中範本 — 9 min read</div>
+          </article>
+
+          <article class="story-card" data-route="guide-05">
+            <div class="thumb-frame">
+              <img src="./assets/images/cover-05-resources.webp" alt="Meta Muse 官方 SDK 與社群精選資源庫典藏視覺圖" loading="lazy" decoding="async">
+            </div>
+            <span class="kicker">05 · CURATED DIRECTORY</span>
+            <h3 class="story-title">經實測核對的官方 SDK、社群 Skill 資源庫與 8 點資安檢核表</h3>
+            <p class="story-excerpt">收錄 Meta Model Cookbook、Awesome Muse Skills、<code>muse-chat-relay</code> 與第三方風險警示。</p>
+            <div class="meta-line">逐站查核排除無關同名工具 — 6 min read</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Full-width Gray Band: Clean Editorial Quickstart Strip -->
+      <section class="editorial-band" aria-label="15 分鐘上手快速啟動帶">
+        <div class="band-inner">
+          <h2>MUSE 教學誌 — 15 分鐘上手 Meta Muse（muse.ai）</h2>
+          <p>
+            關閉預設對話訓練開關、改用「終點句」交付目標，再匯入可重用的 Starter <code>SKILL.md</code> 工作流。
+          </p>
+          <div class="band-actions">
+            <button class="btn-solid" type="button" id="band-copy-starter">一鍵複製 Starter SKILL.md</button>
+            <button class="btn-outline" type="button" data-route="guide-04">檢視完整 79 行範本 →</button>
+            <button class="btn-outline" type="button" data-route="guide-01">進入 01 快速入門 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LATEST: 2-Column Editorial Feed (X.com / Xiaohongshu / GitHub / Blogs) -->
+      <section class="wide-wrap" id="home-latest-section">
+        <div class="section-head">
+          <h2 class="section-label">LATEST · 社群最新實戰與模型動態（<span id="home-updates-count">16</span>）</h2>
+          <button class="section-more" type="button" data-route="md:./06_社群最新實戰與更新日誌.md">閱讀 06 完整實戰日誌 →</button>
+        </div>
+        <div class="feed-controls">
+          <div class="source-tabs" id="home-source-tabs" role="tablist" aria-label="依來源篩選">
+            <button class="source-tab active" type="button" data-source="all">全部來源</button>
+            <button class="source-tab" type="button" data-source="X (Twitter)">X (Twitter)</button>
+            <button class="source-tab" type="button" data-source="小紅書 / 中文社群">小紅書 / 中文社群</button>
+            <button class="source-tab" type="button" data-source="GitHub / 實測部落格">GitHub / 實測部落格</button>
+            <button class="source-tab" type="button" data-source="YouTube / Reddit">YouTube / Reddit</button>
+          </div>
+          <input id="home-feed-search" class="inline-search" type="search" placeholder="篩選標題、標籤（如 Ember 1.1）..." aria-label="篩選最新動態">
+        </div>
+        <div id="home-latest-grid" class="latest-grid-2">
+          <p style="color: var(--ink-muted);">正在同步最新社群動態...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VIEW 2: 720px CENTERED ARTICLE READER ==================== -->
+    <div id="view-article" class="view-section">
+      <article class="article-wrap">
+        <div class="breadcrumb">
+          <button type="button" data-route="home">首頁</button>
+          <span>/</span>
+          <span id="art-crumb">實戰指南</span>
+        </div>
+        <header class="article-header">
+          <span class="kicker" id="art-kicker">GUIDE</span>
+          <h1 id="art-title">載入中...</h1>
+          <p class="article-lead" id="art-lead"></p>
+          <div class="article-byline">
+            <span id="art-meta">Meta Muse 繁體中文教學包 · 2026-12-11</span>
+            <div class="byline-actions" id="art-actions"></div>
+          </div>
+        </header>
+        <figure id="art-cover-wrap" class="article-cover" style="display:none;">
+          <img id="art-cover-img" src="" alt="" decoding="async">
+          <figcaption id="art-cover-cap"></figcaption>
+        </figure>
+        <div id="art-body" class="prose"></div>
+      </article>
+
+      <section class="read-more-wrap">
+        <div class="section-head">
+          <h2 class="section-label">READ MORE · 繼續閱讀其他指南</h2>
+          <button class="section-more" type="button" data-route="home">返回首頁 →</button>
+        </div>
+        <div id="art-read-more" class="read-more-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div style="font-family: var(--font-serif); font-weight: 900; font-size: 1rem; color: var(--ink);">MUSE 教學誌</div>
+    <div class="footer-links">
+      <button type="button" data-route="home">首頁</button>
+      <button type="button" data-route="guide-01">01 快速入門</button>
+      <button type="button" data-route="guide-02">02 連接器與資安</button>
+      <button type="button" data-route="guide-03">03 Skill 安裝</button>
+      <button type="button" data-route="guide-04">04 SKILL.md 規範</button>
+      <button type="button" data-route="guide-05">05 精選資源庫</button>
+      <button type="button" data-route="updates">社群動態</button>
+    </div>
+    <div>Meta Muse（<code>muse.ai</code> / <code>dev.meta.ai</code>）繁體中文實戰手冊 · 與 MuseScore、Adobe Muse、Microsoft Muse 無關</div>
+  </footer>
+
+  <button id="floating-updates-btn" class="floating-pill" type="button" data-route="updates">最新動態 (16)</button>
+
+  <!-- Full-screen Command Search Modal -->
+  <div id="search-backdrop" class="search-backdrop" role="dialog" aria-modal="true" aria-label="全站搜尋">
+    <div class="search-dialog">
+      <div class="search-dialog-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="search-dialog-input" class="search-dialog-input" type="search" placeholder="搜尋教學章節、Prompt 範本、SKILL.md 或最新社群實戰...">
+        <button id="close-search" class="hairline-btn" type="button">ESC</button>
+      </div>
+      <div id="search-results" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">已複製到剪貼簿</div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var FALLBACK_UPDATES = {
+        lastUpdated: "2026-12-11",
+        items: [
+          {
+            id: "2026-12-11-11",
+            date: "2026-12-11",
+            source: "GitHub / 實測部落格",
+            category: "新功能",
+            title: "Meta 官方發布 Muse Ember 1.1：長文本提速 3.8 倍、降價 30%，示範 Wonder 規劃＋Ember 子代理執行",
+            summary: "Meta 開發者部落格正式於 Muse Code 與 Meta Model API 推出 muse-ember-1.1（輸入 $0.07／輸出 $0.35 每百萬 tokens，12 月 15 日前限時免費），高階模型規劃搭配 16 個 Ember 1.1 子代理可省 75%～96% 成本。",
+            tags: ["Muse Ember 1.1", "子代理降本"],
+            image: "./assets/images/cover-03-cli.webp",
+            url: "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1"
+          },
+          {
+            id: "2026-12-11-12",
+            date: "2026-12-11",
+            source: "X (Twitter)",
+            category: "使用技巧",
+            title: "Artificial Analysis 實測 Muse Ember 1.1：Coding Agent 跑分 46 反超 Wonder，但須防 24.2% 幻覺率",
+            summary: "Ember 1.1（max）於 Coding Agent Index v2.1 拿下 46 分（Wonder 44 分），單任務僅約 $0.08；但純知識準確度為 25.0%、幻覺率 24.2%，建議由 Wonder 規劃、Ember 執行邊界明確的子任務。",
+            tags: ["Muse Ember 1.1", "Benchmark"],
+            image: "./assets/images/topic-ember-model.webp",
+            url: "https://x.com/ArtificialAnlys/status/2130340799162560698"
+          },
+          {
+            id: "2026-12-11-13",
+            date: "2026-12-11",
+            source: "GitHub / 實測部落格",
+            category: "Skill",
+            title: "GitHub 開源技能 muse-chat-relay：用 /relay 將長對話無損交接至全新 Side Chat 並自動回讀驗證",
+            summary: "開發者 inuro 開源 muse-chat-relay，輸入 /relay 後先核實進度產出 9 段式交接筆記，送出至新 Side Chat 後再用 chat.read_messages 回讀檢查是否截斷。",
+            tags: ["SKILL.md", "Side Chat"],
+            image: "./assets/images/topic-workflow-skill.webp",
+            url: "https://github.com/inuro/muse-chat-relay"
+          },
+          {
+            id: "2026-12-11-14",
+            date: "2026-12-11",
+            source: "GitHub / 實測部落格",
+            category: "Skill",
+            title: "Muse Image 代理式生圖實戰庫：可驗證 QR Code、局部精準編修與多圖參考 Prompt 範本",
+            summary: "imagineVid 整理具來源考證的 Muse Image 提示詞與工作流指南，收錄 6 大應用類型與變數占位符（如 [BRAND]）。",
+            tags: ["Muse Image", "Prompt範本"],
+            image: "./assets/images/topic-muse-image.webp",
+            url: "https://github.com/imagineVid/Awesome-muse-image-prompts-and-skills"
+          },
+          {
+            id: "2026-12-11-15",
+            date: "2026-12-11",
+            source: "GitHub / 實測部落格",
+            category: "連接器",
+            title: "Muse 官方核心操作詳解：匯入他牌 AI 記憶壓縮檔、@muse.ai 信箱安全邊界與 Spaces／Mac 權限控管",
+            summary: "拆解 Meta 官方 Muse 指南：可於 Import memory 承接他牌 AI 記憶，並明訂 @muse.ai 信箱與 Mac App 權限安全邊界。",
+            tags: ["Muse Mail", "Spaces"],
+            image: "./assets/images/cover-02-security.webp",
+            url: "https://xiaohu.ai/en/article/muse-guide-official-basics"
+          },
+          {
+            id: "2026-12-11-16",
+            date: "2026-12-11",
+            source: "X (Twitter)",
+            category: "新功能",
+            title: "Meta Muse 官方宣布正式開放歐盟 27 國使用，持續擴大個人 AI 代理可用地區",
+            summary: "Meta Muse 官方帳號宣布正式在歐盟 27 個成員國開放使用（muse.ai），持續擴大跨區個人 AI 代理與合規覆蓋。",
+            tags: ["歐盟上線", "官方公告"],
+            image: "./assets/images/topic-community-xhs.webp",
+            url: "https://x.com/Muse/status/2129940740986098044"
+          }
+        ]
+      };
+
+      var STARTER_SKILL_TEXT = [
+        "---",
+        "name: my-first-skill",
+        "description: 將零散的工作筆記、會議對話或語音逐字稿整理為結構化的繁體中文「會議紀錄」或「週報摘要」，並萃取出可追蹤的待辦行動清單。當使用者要求「整理會議紀錄」、「把筆記整理成週報」、「彙整本週進度與待辦」時使用；不適用於程式碼除錯、正式合約法務審閱或直接對外寄發信件。",
+        "license: MIT",
+        "compatibility: 純文字與對話工作流程，無須額外腳本或外部套件；若搭配 Google Workspace / 日曆連接器讀取素材，僅限唯讀讀取，不可未經確認對外發送。",
+        "metadata:",
+        "  author: muse-learning-kit",
+        "  version: \"1.0.0\"",
+        "  language: zh-TW",
+        "category: productivity",
+        "---",
+        "",
+        "# 會議紀錄與週報自動整理（Starter Skill 範本）",
+        "",
+        "## 1. 任務目標（Overview）",
+        "將使用者提供的雜亂素材（會議逐字稿、聊天紀錄碎片、多日工作日誌或簡短條列），轉化為**語氣專業、重點突出、可直接轉貼給主管或團隊**的結構化文件，避免資訊遺漏或流於流水帳。",
+        "",
+        "## 2. 觸發與排除邊界（When to use / Do NOT use）",
+        "- **適用時機**：整理會議筆記或逐字稿、彙整一週紀錄成週報、列出誰要在什麼時候做什麼。",
+        "- **排除邊界（不要套用）**：單純翻譯外文、潤飾單句文案、撰寫程式或網頁比價。",
+        "",
+        "## 3. 核心原則與安全護欄（Core Rules）",
+        "1. **嚴禁腦補與虛構**：沒有提及的日期、金額、數據或負責人姓名統一標註 `[待確認]`。",
+        "2. **事實與建議分離**：清楚區分「已拍板決議」與「AI 補充建議」。",
+        "3. **外部寫入必經確認**：僅產出文字草稿，未經確認絕不直接寄信或寫入共享頁面。",
+        "4. **缺漏處理**：不確定要產出會議紀錄或週報時，先擇一產出並在頂部加註微調提示。",
+        "",
+        "## 4. 標準執行步驟（SOP）",
+        "1. **判斷模式**：選擇「模式 A：會議紀錄」或「模式 B：週報彙整」。",
+        "2. **萃取核心要素**：找出主題與區間、過濾寒暄、盤點 Action Item 負責人與期限（缺漏標 `[待確認]`）。",
+        "3. **依對應模板排版**：嚴格依照下方輸出格式產出繁體中文結果。",
+        "4. **交付前自檢**：確認專有名詞與數字忠於原文，文末附 1 句是否需調整語氣或草擬跟進信之提示。",
+        "",
+        "## 5. 輸出格式約束（Output Templates）",
+        "### 模式 A：會議紀錄模板",
+        "- `## 📋 會議摘要｜[會議主題]`（日期、參與人員、一句話結論）",
+        "- `### ✅ 關鍵決議`",
+        "- `### 🎯 待辦行動清單`（表格：任務項目｜負責人｜預計完成日｜備註／狀態）",
+        "- `### ⚠️ 風險與待釐清問題`",
+        "",
+        "### 模式 B：週報彙整模板",
+        "- `## 📊 週報彙整｜[日期區間]`（1. 本週核心進展 / 2. 進行中與下週計畫 / 3. 卡關點與協助事項）",
+        "",
+        "## 6. 常見失誤檢查（Common Pitfalls）",
+        "- 切勿將討論過但未拍板的想法寫成決議。",
+        "- 表格欄位保持精簡，絕不將內部密鑰或帳密寫入公開備註。"
+      ].join("\n");
+
+      function copyBoxHtml(id, title, code) {
+        return (
+          '<div class="copy-block">' +
+            '<div class="copy-block-bar">' +
+              '<span>' + escapeHtml(title) + '</span>' +
+              '<button class="copy-action" type="button" data-copy-id="' + id + '">複製內容</button>' +
+            '</div>' +
+            '<pre><code id="' + id + '">' + escapeHtml(code) + '</code></pre>' +
+          '</div>'
+        );
+      }
+
+      var GUIDES = {
+        "guide-00": {
+          nav: "home",
+          crumb: "00 總覽與學習路線",
+          kicker: "00 · OVERVIEW & ROADMAP",
+          title: "Meta Muse 繁體中文教學包總覽與雙軌學習路線",
+          lead: "Meta 於 2026 年 9 月發表、同年 12 月在台灣上線的 Muse from Meta（由 Muse Spark 基礎模型驅動）是具備獨立雲端電腦 Secure VM 的個人 AI 代理。",
+          meta: "更新：2026-12-11 — 5 min read",
+          cover: "./assets/images/cover-lead-muse-vm.webp",
+          caption: "Meta Muse 獨立雲端代理工作區（Muse Secure VM）架構概念圖",
+          rawMd: "./README.md",
+          html: function () {
+            return (
+              '<div class="ed-note"><strong>你想先完成什麼？</strong><br>' +
+              '1. 剛註冊想立刻試用 → 直跳 <a href="#guide-01" data-route="guide-01">01｜快速入門與終點句公式</a><br>' +
+              '2. 要連結 Gmail、日曆或台灣電商 → 直跳 <a href="#guide-02" data-route="guide-02">02｜連接器、資安與 6 組實戰腳本</a><br>' +
+              '3. 要用 Muse Code CLI 或匯入 SKILL.md → 直跳 <a href="#guide-03" data-route="guide-03">03｜Skill 安裝與 CLI 教學</a><br>' +
+              '4. 要打造可重複使用的工作流 SOP → 直跳 <a href="#guide-04" data-route="guide-04">04｜自製 SKILL.md 規範與 Starter 範本</a></div>' +
+              '<h2>一、什麼是 Meta Muse？與傳統聊天機器人的本質差異</h2>' +
+              '<p>傳統聊天機器人依賴一問一答（Turn-by-turn），視窗關掉任務就停擺；Meta Muse 為每位使用者配置獨立的 <strong>Muse Secure VM</strong>（雲端虛擬機＋瀏覽器），支援非同步背景執行，完成任務或觸及敏感動作時再推播請你拍板。</p>' +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>比較維度</th><th>傳統問答型 AI</th><th>Meta Muse（個人 AI 代理）</th></tr></thead><tbody>' +
+              '<tr><td><strong>互動模式</strong></td><td>單輪或多輪等待回覆</td><td><strong>非回合制連續對話</strong>，想到條件隨時補充或開 Side Chat 支線</td></tr>' +
+              '<tr><td><strong>背景運作</strong></td><td>關閉視窗即中斷</td><td>雲端 <strong>Secure VM</strong> 背景執行，遇付款／寄信再推播通知</td></tr>' +
+              '<tr><td><strong>權限與擴充</strong></td><td>純文字對話為主</td><td>透過 <strong>Connectors</strong>、<strong>Remote MCP</strong> 與 <code>SKILL.md</code> 串接服務</td></tr>' +
+              '<tr><td><strong>產出交付</strong></td><td>對話框文字</td><td>PDF、試算表、文件、圖片等 <strong>Artifacts</strong> 與專屬 <strong>Spaces</strong></td></tr>' +
+              '</tbody></table></div>' +
+              '<h2>二、雙軌學習路徑</h2>' +
+              '<h3>路徑 A｜新手 15 分鐘快速上手</h3>' +
+              '<ol><li><strong>登入與隱私設定（5 分鐘）</strong>：登入 <a href="https://muse.ai" target="_blank" rel="noopener noreferrer">muse.ai</a> 或 App，在 Data Controls 關閉預設訓練並設定 <code>Soul</code> 語氣。</li>' +
+              '<li><strong>改用「終點句」下指令（5 分鐘）</strong>：前往 <a href="#guide-01" data-route="guide-01">01 指南</a> 直接複製公式與實戰範本。</li>' +
+              '<li><strong>唯讀連接器 ＋ 第一份 Skill（5 分鐘）</strong>：先開 Gmail 唯讀權限，再貼入 <a href="#guide-04" data-route="guide-04">Starter 範本</a> 試跑筆記整理。</li></ol>' +
+              '<h3>路徑 B｜開發者與團隊進階路線</h3>' +
+              '<ol><li>掌握 Secure VM、<code>authd</code> 憑證隔離、Sentinel 守門員與 <code>platform.muse.ai</code> 開發者文件。</li>' +
+              '<li>安裝 <code>muse</code> CLI，使用 <code>muse skills validate / install / import</code> 管理跨工具技能。</li>' +
+              '<li>搭配 <strong>Muse Wonder 規劃 ＋ Muse Ember 1.1 子代理執行</strong> 降低 75%～96% API 成本。</li></ol>'
+            );
+          }
+        },
+        "guide-01": {
+          nav: "guide-01",
+          crumb: "01 快速入門與終點句",
+          kicker: "01 · QUICKSTART & PROMPTING",
+          title: "快速入門、五大介面與「終點句」四要素公式",
+          lead: "不要當 Muse 的專案經理一步一步交代滑鼠點擊；改為在單一指令內交付目標、篩選標準、資料範圍與煞車確認點。",
+          meta: "更新：2026-12-11 — 6 min read",
+          cover: "./assets/images/cover-01-prompting.webp",
+          caption: "從逐步操作升級為「終點句」結構化任務交付",
+          rawMd: "./01_Muse_快速入門與使用方法.md",
+          html: function () {
+            return (
+              '<div class="ed-note"><strong>核心心法</strong>：從「教它點哪個按鈕」升級為「讓它接管整個迴圈（Own the Loop）」，僅在真正需要人工決策或付款／寄信前通知你。</div>' +
+              '<h2>一、五大核心操作介面</h2>' +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>介面名稱</th><th>適用定位與社群實戰秘訣</th></tr></thead><tbody>' +
+              '<tr><td><strong>Main Chat（主對話）</strong></td><td>日常快速指令與非回合制連發；建議只做總調度，長任務改分流到 Side Chat。</td></tr>' +
+              '<tr><td><strong>Side Chats（側邊對話）</strong></td><td>一題一室避免洗版；留意新 Side Chat 無前文歷史，可搭配開源 <code>muse-chat-relay</code> 無損交接。</td></tr>' +
+              '<tr><td><strong>Spaces（空間）</strong></td><td>用口語描述即可生成無碼個人微應用（如週報看板、旅遊行程），可排程切換「Weekend mode」。</td></tr>' +
+              '<tr><td><strong>Upcoming（排程）</strong></td><td>設定一次性、定時週期（如每早天氣／競品追蹤）或地理圍欄提醒。</td></tr>' +
+              '<tr><td><strong>Artifacts（產出物）</strong></td><td>直接產出 PDF、試算表與圖片並存於 Library，免於對話框手動複製貼上。</td></tr>' +
+              '</tbody></table></div>' +
+              '<h2>二、萬用「終點句」公式與一鍵複製範本</h2>' +
+              copyBoxHtml("p01-formula", "萬用「終點句」四要素結構公式", "【最終交付成果與格式】＋【明確條件與篩選標準】＋【資料範圍／排除項】＋【煞車與確認點】") +
+              copyBoxHtml("p01-a", "情境 A｜電子郵件與客戶待辦整理（終點句）", "請整理我這週 Gmail 中所有與客戶溝通、報價或專案進度相關的信件，產出一份包含『寄件人／主旨／核心需求／建議回覆重點』的待辦清單表格，並標記出最緊急的 3 件事；若需要回覆，先擬好草稿等我確認，不要直接寄出。") +
+              copyBoxHtml("p01-b", "情境 B｜台灣主要電商筆電採購比價（終點句）", "我想買一台符合『16GB 記憶體、512GB 以上 SSD、價格新台幣 30,000 元內』的 ASUS 輕薄文書筆電。請幫我比較台灣主要電商（如 PChome、momo、ASUS 官方商城）的含運最終售價與贈品差異，自動排除缺貨與整新品，最後整理成比較表並附上直達商品連結。") +
+              copyBoxHtml("p01-c", "情境 C｜週末台南高鐵親子行程（整理至 Space）", "幫我規劃下週末（週六早上出發、週日晚上回台北）兩大一小的台南兩天一夜高鐵親子行程。住宿預算每晚新台幣 5,000 元內、需靠近中西區且評價 4.5 顆星以上；請將高鐵建議班次、3 間備選飯店比價、以及順路的美食與雨天備案，整理到一個專屬頁面（Space）給我確認。")
+            );
+          }
+        },
+        "guide-02": {
+          nav: "guide-02",
+          crumb: "02 連接器與資安",
+          kicker: "02 · CONNECTORS & ZERO-TRUST SECURITY",
+          title: "連接器生態、Remote MCP 與三層系統級資安架構",
+          lead: "台灣已內建支援 momo、PChome、蝦皮、長榮航空、Agoda 與 inline；同時透過 Secure VM、authd 憑證隔離與 Sentinel 守住權限紅線。",
+          meta: "更新：2026-12-11 — 8 min read",
+          cover: "./assets/images/cover-02-security.webp",
+          caption: "Secure VM、authd 憑證隔離與 Sentinel 三層防護架構",
+          rawMd: "./02_連接器_權限與實戰情境範例.md",
+          html: function () {
+            return (
+              '<h2>一、三層系統級資安防護</h2>' +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>防護層級</th><th>核心機制</th><th>保護原理</th></tr></thead><tbody>' +
+              '<tr><td><strong>第一層：執行隔離</strong></td><td>Muse Secure VM</td><td>運行於獨立雲端 Linux 虛擬機與瀏覽器，不直接觸碰本機敏感檔案。</td></tr>' +
+              '<tr><td><strong>第二層：憑證隔離</strong></td><td>Secure Credentials Store（<code>authd</code>）</td><td>帳號密碼與 Token 存於代理之外的保險庫，模型讀不到明文密碼。</td></tr>' +
+              '<tr><td><strong>第三層：行為把關</strong></td><td>Sentinel ＋ 人工核准</td><td>過濾網頁間接提示詞注入，並在寄信、付款、刪檔前強制暫停確認。</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="ed-note warn"><strong>四大資安黃金原則</strong>：① 寄信、發文、結帳（走 Stripe Link 單次卡）、刪檔一律「每次詢問」；② 首週先開「唯讀（Read-only）」；③ 公私帳號分離；④ <code>@muse.ai</code> 專屬信箱嚴禁收發密碼、驗證碼、銀行卡與醫療紀錄。</div>' +
+              '<h2>二、第 02 篇 6 組實戰情境 Prompt（替換 <code>[ ]</code> 即用）</h2>' +
+              copyBoxHtml("p02-1", "情境 1｜職場信件自動分類與每日待辦簡報（Gmail）", "請掃描我過去 48 小時內 Gmail 收件匣的所有未讀信件與標記星號信件，自動排除電子報、促銷廣告與系統自動通知。請依『緊急需回覆』、『待確認審批』、『僅供知悉』三類整理成重點摘要表，列出寄件人、核心事項與建議回覆方向；針對最緊急的前 3 封信幫我先寫好回覆草稿留在草稿匣即可，請勿直接寄出。") +
+              copyBoxHtml("p02-2", "情境 2｜重要會議前 15 分鐘情資準備（Gmail ＋ Google Calendar）", "請查看我今天下午與 [客戶名稱／專案團隊] 的會議行事曆邀請，整理出席名單與會議議程，並回溯搜尋過去 30 天內我與這幾位與會者在 Gmail 中的往來信件與附件重點。幫我產出一份一頁式『會前簡報』，包含：上次會議未決事項、對方最近最在意的問題、以及我今天應該確認的三個關鍵決策。") +
+              copyBoxHtml("p02-3", "情境 3｜跨平台商品比價與庫存篩選（台灣電商生態）", "我需要採購 [商品完整名稱與型號，例如：羅技 MX Master 3S 無線滑鼠] 共 [數量] 個，預算上限為單價新台幣 [金額] 元內。請幫我搜尋台灣主要電商平台目前的實付總價（含運費與折價券計算），排除二手品、水貨與顯示缺貨的賣場。最後請用表格列出前三名最划算的購買選項、保固說明與商品直達連結，先給我清單確認，不要加入購物車或結帳。") +
+              copyBoxHtml("p02-4", "情境 4｜半年帳單健檢——揪出忘記取消的訂閱服務（Gmail）", "請搜尋我過去 6 個月內 Gmail 中所有包含『收據、發票、扣款通知、續約、Subscription、Receipt』關鍵字的信件。替我盤點目前所有週期性訂閱服務，整理成一張試算表格式清單，包含『服務名稱、扣款週期、最近一次金額、下次預計續約日』，並特別標出超過 3 個月沒有使用互動通知或金額重複的項目；若我決定退訂，請先整理各服務的官方取消步驟給我。") +
+              copyBoxHtml("p02-5", "情境 5｜差旅與週末行程規劃（Google Calendar ＋ 旅遊／訂房）", "請先檢查我 [日期區間] 的 Google 行事曆確認空檔，並替我規劃一趟前往 [目的地，例如：高雄] 的 [天數] 差旅／輕旅行。條件如下：交通以 [高鐵／航空] 為主、去程希望在 [時間] 前抵達；住宿需鄰近 [捷運站／會場]、預算每晚新台幣 [金額] 元內且評分 4.4 顆星以上。請將交通班次建議、3 間飯店比價與地點距離、以及 2 個雨天室內備案景點整理成一個專屬 Space 頁面供我挑選；在確定選擇前，請勿進行任何訂位或付款動作。") +
+              copyBoxHtml("p02-6", "情境 6｜競品動態追蹤與週報草擬（雲端瀏覽器 ＋ Artifacts）", "請蒐集過去 7 天內 [產業領域或 2-3 個競爭品牌名稱] 在官方部落格、新聞稿與主要科技媒體上的最新產品發布與促銷活動，排除農場文與未經證實的傳聞。請依照『本週關鍵動態摘要、對我們產品的影響評估、建議下週觀察重點』三個區塊，幫我產出一份繁體中文週報草稿（約 800 字內），並附上所有參考資料的原始連結。")
+            );
+          }
+        },
+        "guide-03": {
+          nav: "guide-03",
+          crumb: "03 Skill 安裝與 CLI",
+          kicker: "03 · SKILLS & MUSE CODE CLI",
+          title: "Muse Skill 安裝教學：個人版 App vs Muse Code CLI 完整對照",
+          lead: "遵循 agentskills.io 開放規範的 SKILL.md，讓重複工作流變成可跨平台驗證、匯入與分享的模組化技能。",
+          meta: "更新：2026-12-11 — 7 min read",
+          cover: "./assets/images/cover-03-cli.webp",
+          caption: "Muse Code CLI（dev.meta.ai）終端代理與技能管理工作區",
+          rawMd: "./03_Muse_Skill_安裝與使用教學.md",
+          html: function () {
+            return (
+              '<h2>一、個人版 Muse 與開發者版 Muse Code 的關鍵差異</h2>' +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>比較項目</th><th>個人版 Meta Muse（<code>muse.ai</code>）</th><th>終端代理 Muse Code（<code>dev.meta.ai</code>）</th></tr></thead><tbody>' +
+              '<tr><td><strong>官方支援</strong></td><td>尚無官方永久外部 <code>SKILL.md</code> 商店 UI，貼入對話可執行並觸發暫存重用</td><td>完整支援 <code>muse skills</code> CLI、Hooks、MCP 與斜線指令（<code>/plan</code> / <code>/grill</code> / <code>/goal</code>）</td></tr>' +
+              '<tr><td><strong>存放路徑</strong></td><td>雲端工作區 <code>~/workspace/custom-skills/&lt;name&gt;/</code></td><td>專案 <code>.agents/skills/</code>、全域 <code>~/.config/muse/skills/</code>（相容 Claude / Codex 目錄）</td></tr>' +
+              '</tbody></table></div>' +
+              '<h2>二、三種安裝方法與常用 CLI 指令</h2>' +
+              copyBoxHtml("cli-paste", "方法一｜個人版 Muse 對話單次貼上引導語", "請學習並記住以下這份技能（SKILL.md）。以後每當我請你「整理會議紀錄」或「產出週報」時，請自動套用這套流程與輸出格式：\n\n（在此貼上完整 SKILL.md 內容）") +
+              copyBoxHtml("cli-gh", "方法二｜安全讀取 GitHub 倉庫清單引導語（如 TScadden/muse-skills）", "請先讀取這個倉庫的 SETUP.md 與 catalog.json（先不要執行任何腳本）：\nhttps://github.com/TScadden/muse-skills\n列出可用的技能清單讓我挑選，待我確認後再協助安裝到我的工作區，並說明需要哪些設定值。") +
+              copyBoxHtml("cli-win", "方法三 A｜Windows PowerShell 安裝 Muse Code CLI", "irm https://dev.meta.ai/install.ps1 | iex") +
+              copyBoxHtml("cli-unix", "方法三 B｜macOS / Linux 安裝 Muse Code CLI", "curl -fsSL https://dev.meta.ai/install.sh | bash") +
+              copyBoxHtml("cli-cmds", "Muse Code CLI 驗證、安裝與跨工具匯入指令集", "# 0. 確認版本並授與專案 Trust workspace\nmuse --version\nmuse\n\n# 1. 靜態驗證 SKILL.md 格式\nmuse skills validate ./my-first-skill\n\n# 2. 安裝至個人全域或從 Claude / Codex 匯入\nmuse skills install ./my-first-skill --scope user\nmuse skills import --from claude\nmuse skills import --from codex\n\n# 3. 檢視與在目前專案啟用\nmuse skills list\nmuse skills inspect my-first-skill\nmuse skills enable my-first-skill --scope project")
+            );
+          }
+        },
+        "guide-04": {
+          nav: "guide-04",
+          crumb: "04 SKILL.md 規範與範本",
+          kicker: "04 · SKILL AUTHORING & TEMPLATE",
+          title: "自製 SKILL.md 開發規範與 79 行 Starter 範本全文",
+          lead: "同一套工作流重複做超過 3 次，就該封裝成 80–150 行的標準資料夾 Skill，搭配防腦補護欄與冷啟動測試。",
+          meta: "更新：2026-12-11 — 9 min read",
+          cover: "./assets/images/cover-04-skillmd.webp",
+          caption: "遵循 agentskills.io 開放規範的模組化 SKILL.md 設計藍圖",
+          rawMd: "./04_自製_SKILL_md_開發規範與範本.md",
+          html: function () {
+            return (
+              '<h2>一、標準資料夾結構與 YAML Frontmatter 規範</h2>' +
+              copyBoxHtml("skill-tree", "Skill 資料夾標準結構", "my-first-skill/                 # 資料夾名稱須與 YAML name 完全一致\n├── SKILL.md                    # 【必填】YAML frontmatter + Markdown SOP\n├── scripts/                    # 【選填】Python / Shell 輔助腳本\n├── references/                 # 【選填】過長規範或對照表\n├── assets/                     # 【選填】輸出模板或靜態素材\n└── requirements.txt            # 【選填】scripts/ 相依 Python 套件") +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>欄位</th><th>必填</th><th>限制與撰寫重點</th></tr></thead><tbody>' +
+              '<tr><td><code>name</code></td><td><strong>必填</strong></td><td>1–64 字元，僅限小寫 <code>a-z</code>、<code>0-9</code> 與 <code>-</code>，須與資料夾名稱完全一致。</td></tr>' +
+              '<tr><td><code>description</code></td><td><strong>必填</strong></td><td>1–1024 字元，寫明「做什麼」與「何時觸發（Use when...）」。</td></tr>' +
+              '<tr><td><code>license / compatibility</code></td><td>選填</td><td>授權條款與唯讀／環境限制說明。</td></tr>' +
+              '<tr><td><code>allowed-tools</code></td><td>選填</td><td>空白分隔允許工具清單，仍受宿主安全沙盒管控。</td></tr>' +
+              '</tbody></table></div>' +
+              '<h2>二、Starter 範本全文（<code>templates/my-first-skill/SKILL.md</code>）</h2>' +
+              '<p>直接複製下方全文貼給 Muse 對話框，或存為 <code>.agents/skills/my-first-skill/SKILL.md</code> 執行 <code>muse skills validate</code>。</p>' +
+              copyBoxHtml("starter-code-full", "templates/my-first-skill/SKILL.md（完整 79 行範本）", STARTER_SKILL_TEXT)
+            );
+          }
+        },
+        "guide-05": {
+          nav: "guide-05",
+          crumb: "05 精選資源庫",
+          kicker: "05 · CURATED RESOURCES & SAFETY",
+          title: "經實測核對的官方 SDK、社群 Skill 資源庫與 8 點安檢清單",
+          lead: "排除同名無關產品，所有第三方倉庫與工具使用前請務必逐檔審查原始碼並鎖定最小權限。",
+          meta: "更新：2026-12-11 — 6 min read",
+          cover: "./assets/images/cover-05-resources.webp",
+          caption: "經人工查核與安全檢核分級之 Meta Muse 官方與社群技能典藏",
+          rawMd: "./05_精選_Skill_資源庫與社群清單.md",
+          html: function () {
+            return (
+              '<h2>一、Meta 官方資源與開發者專案</h2>' +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>資源名稱</th><th>內容說明</th></tr></thead><tbody>' +
+              '<tr><td><a href="https://muse.ai/" target="_blank" rel="noopener noreferrer">muse.ai</a> / <a href="https://dev.meta.ai/docs/muse-code/extending" target="_blank" rel="noopener noreferrer">Muse Code 官方文件</a></td><td>個人代理官方入口與 <code>SKILL.md</code> / Hooks / MCP 擴充規範。</td></tr>' +
+              '<tr><td><a href="https://github.com/meta-models/meta-model-cookbook" target="_blank" rel="noopener noreferrer">meta-models / meta-model-cookbook</a></td><td>Meta Model API 開發食譜（涵蓋 Muse Spark 與 Ember 1.1 子代理降本範例）。</td></tr>' +
+              '<tr><td><a href="https://github.com/meta-models/muse-code-sdk" target="_blank" rel="noopener noreferrer">meta-models / muse-code-sdk</a></td><td>Meta 官方 Muse Code 程式化控制 SDK（MIT 授權）。</td></tr>' +
+              '</tbody></table></div>' +
+              '<h2>二、精選社群 Skill 目錄與工具</h2>' +
+              '<div class="ed-table-wrap"><table class="ed-table"><thead><tr><th>專案名稱</th><th>特色與適用場景</th></tr></thead><tbody>' +
+              '<tr><td><a href="https://github.com/aicodedecode/awesome-muse-skills" target="_blank" rel="noopener noreferrer">aicodedecode / awesome-muse-skills</a></td><td>901 個原創技能 ＋ 2,560 個經安全掃描的匯入技能。</td></tr>' +
+              '<tr><td><a href="https://museskills.dev/" target="_blank" rel="noopener noreferrer">MuseSkills.dev</a></td><td>高可讀技能目錄站，每筆提供 One-Paste 複製安裝提示。</td></tr>' +
+              '<tr><td><a href="https://github.com/iamaanahmad/everything-muse" target="_blank" rel="noopener noreferrer">iamaanahmad / everything-muse</a></td><td>涵蓋資安、Model API、Poppy 協定與安全檢核的綜合社群指南。</td></tr>' +
+              '<tr><td><a href="https://github.com/inuro/muse-chat-relay" target="_blank" rel="noopener noreferrer">inuro / muse-chat-relay</a></td><td><code>/relay</code> 一鍵將長對話無損交接至新 Side Chat 並自動回讀驗證。</td></tr>' +
+              '<tr><td><a href="https://github.com/imagineVid/Awesome-muse-image-prompts-and-skills" target="_blank" rel="noopener noreferrer">Awesome-muse-image-prompts-and-skills</a></td><td>Muse Image 代理式生圖、可掃描 QR Code 與局部編修範本庫。</td></tr>' +
+              '</tbody></table></div>' +
+              '<div class="ed-note danger"><strong>資安風險避坑提醒</strong>：<code>win4r/MuseAI-Skills</code> 為非官方環境快照（約 2GB LFS、無統一開源授權），僅供架構研究，<strong>不適合一般使用者安裝</strong>；讀取瀏覽器 Cookie 的非官方客戶端（如 <code>nikships/muse-cli</code>）存在憑證暴露與改版失效風險，程式串接請優先採用 Meta 官方 Model API。</div>' +
+              '<h2>三、安裝任何社群 Skill 前 8 點安全檢核</h2>' +
+              '<ol><li>逐檔讀完 <code>SKILL.md</code> 與每支腳本，排除隱藏 <code>curl | sh</code> 或編碼混淆。</li>' +
+              '<li>確認連線網域最小化，避免外洩對話或本機資料。</li>' +
+              '<li>寄信、發文、刪檔與金流動作強制人工核准。</li>' +
+              '<li>絕不將 API Key、Cookie 或密碼寫進 <code>SKILL.md</code>。</li>' +
+              '<li>首次接連接器一律先開唯讀權限。</li>' +
+              '<li>鎖定特定 commit 版本，停用無條件自動更新。</li>' +
+              '<li>檢視倉庫更新日期、Issue 回報與開源授權條款。</li>' +
+              '<li>先用假資料或測試帳號試跑並核對 Activity Log。</li></ol>'
+            );
+          }
+        }
+      };
+
+      var updatesData = FALLBACK_UPDATES;
+      var activeSource = "all";
+      var feedKeyword = "";
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      var toastEl = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        if (toastTimer) window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(function () { toastEl.classList.remove("show"); }, 2000);
+      }
+
+      function copyText(text, btn) {
+        var done = function () {
+          if (btn) {
+            var orig = btn.getAttribute("data-orig") || btn.textContent;
+            btn.setAttribute("data-orig", orig);
+            btn.textContent = "已複製 ✓";
+            btn.classList.add("copied");
+            window.setTimeout(function () { btn.textContent = orig; btn.classList.remove("copied"); }, 1600);
+          }
+          showToast("已複製到剪貼簿");
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+        } else {
+          fallbackCopy(text, done);
+        }
+      }
+
+      function fallbackCopy(text, onOk) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try { if (document.execCommand("copy") && onOk) onOk(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* Render Hero Right Featured Rail + Home 2-Col Latest Feed */
+      function renderUpdatesViews() {
+        var items = updatesData.items || [];
+        var countStr = String(items.length);
+        var c1 = document.getElementById("nav-updates-count");
+        var c2 = document.getElementById("home-updates-count");
+        var c3 = document.getElementById("floating-updates-btn");
+        var d1 = document.getElementById("top-date-label");
+        if (c1) c1.textContent = countStr;
+        if (c2) c2.textContent = countStr;
+        if (c3) c3.textContent = "最新動態 (" + countStr + ")";
+        if (d1 && updatesData.lastUpdated) d1.textContent = updatesData.lastUpdated;
+
+        var railEl = document.getElementById("hero-featured-rail");
+        if (railEl) {
+          var featured = items.slice().reverse().slice(0, 5);
+          railEl.innerHTML = featured.map(function (it) {
+            return (
+              '<a class="rail-item" href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+                '<div>' +
+                  '<div class="kicker" style="margin-bottom:0.2rem;">' + escapeHtml(it.category || "UPDATE") + '</div>' +
+                  '<h3 class="rail-title">' + escapeHtml(it.title) + '</h3>' +
+                '</div>' +
+                '<div class="rail-thumb"><img src="' + escapeHtml(it.image || "./assets/images/topic-community-xhs.webp") + '" alt="" loading="lazy" decoding="async"></div>' +
+              '</a>'
+            );
+          }).join("");
+        }
+
+        var gridEl = document.getElementById("home-latest-grid");
+        if (!gridEl) return;
+        var kw = feedKeyword.trim().toLowerCase();
+        var filtered = items.slice().reverse().filter(function (it) {
+          if (activeSource !== "all" && it.source !== activeSource) return false;
+          if (!kw) return true;
+          var hay = [it.title, it.summary, it.category, it.source, (it.tags || []).join(" ")].join(" ").toLowerCase();
+          return hay.indexOf(kw) !== -1;
+        });
+
+        if (filtered.length === 0) {
+          gridEl.innerHTML = '<div class="ed-note" style="grid-column:1/-1;">沒有符合目前篩選條件的動態項目。</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(function (it) {
+          var tags = (it.tags || []).map(function (t) { return "#" + escapeHtml(t); }).join("  ");
+          return (
+            '<article class="feed-row">' +
+              '<div>' +
+                '<a class="thumb-frame feed-thumb" href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer">' +
+                  '<img src="' + escapeHtml(it.image || "./assets/images/topic-community-xhs.webp") + '" alt="' + escapeHtml(it.title) + '" loading="lazy" decoding="async">' +
+                '</a>' +
+                '<div class="feed-row-top">' +
+                  '<span class="feed-cat">' + escapeHtml(it.category || "UPDATE") + '</span>' +
+                  '<span>·</span>' +
+                  '<span>' + escapeHtml(it.source) + '</span>' +
+                  '<span>·</span>' +
+                  '<span>' + escapeHtml(it.date) + '</span>' +
+                '</div>' +
+                '<h3 class="feed-title"><a href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(it.title) + '</a></h3>' +
+                '<p class="feed-summary">' + escapeHtml(it.summary) + '</p>' +
+              '</div>' +
+              '<div class="feed-bottom">' +
+                '<span class="feed-tags">' + tags + '</span>' +
+                '<a class="feed-link" href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener noreferrer">查看來源 ↗</a>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      /* Markdown Renderer for raw .md reading mode */
+      function formatInlineMd(text) {
+        var s = escapeHtml(text);
+        s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|\.\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        return s;
+      }
+      function parseTableCells(line) {
+        return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(function (c) { return c.trim(); });
+      }
+      function renderMarkdown(md) {
+        var lines = String(md || "").replace(/\r\n/g, "\n").split("\n");
+        var html = [], inCode = false, codeBuf = [], listMode = null, tableBuf = [];
+        function closeList() { if (listMode) { html.push(listMode === "ul" ? "</ul>" : "</ol>"); listMode = null; } }
+        function flushTable() {
+          if (!tableBuf.length) return;
+          if (tableBuf.length >= 2 && /^\|?\s*:?-{2,}:?/.test(tableBuf[1].trim())) {
+            var hs = parseTableCells(tableBuf[0]);
+            var rs = tableBuf.slice(2);
+            html.push('<div class="ed-table-wrap"><table class="ed-table"><thead><tr>' +
+              hs.map(function (h) { return "<th>" + formatInlineMd(h) + "</th>"; }).join("") +
+              '</tr></thead><tbody>' +
+              rs.map(function (r) {
+                return "<tr>" + parseTableCells(r).map(function (c) { return "<td>" + formatInlineMd(c) + "</td>"; }).join("") + "</tr>";
+              }).join("") + '</tbody></table></div>');
+          } else {
+            tableBuf.forEach(function (r) { html.push("<p>" + formatInlineMd(r) + "</p>"); });
+          }
+          tableBuf = [];
+        }
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          if (/^```/.test(line.trim())) {
+            closeList(); flushTable();
+            if (!inCode) { inCode = true; codeBuf = []; }
+            else { html.push("<pre><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>"); inCode = false; }
+            continue;
+          }
+          if (inCode) { codeBuf.push(line); continue; }
+          var tr = line.trim();
+          if (/^\|.*\|$/.test(tr)) { closeList(); tableBuf.push(tr); continue; } else { flushTable(); }
+          if (!tr) { closeList(); continue; }
+          if (/^---+$/.test(tr)) { closeList(); html.push("<hr style='border:none;border-top:1px solid var(--hairline);margin:1.5rem 0;'>"); continue; }
+          var hm = line.match(/^(#{1,4})\s+(.*)$/);
+          if (hm) { closeList(); html.push("<h" + hm[1].length + ">" + formatInlineMd(hm[2]) + "</h" + hm[1].length + ">"); continue; }
+          if (/^>\s?/.test(tr)) { closeList(); html.push('<div class="ed-note">' + formatInlineMd(tr.replace(/^>\s?/, "")) + '</div>'); continue; }
+          var ulm = line.match(/^\s*[-*]\s+(.*)$/);
+          if (ulm) { if (listMode !== "ul") { closeList(); listMode = "ul"; html.push("<ul>"); } html.push("<li>" + formatInlineMd(ulm[1]) + "</li>"); continue; }
+          var olm = line.match(/^\s*\d+\.\s+(.*)$/);
+          if (olm) { if (listMode !== "ol") { closeList(); listMode = "ol"; html.push("<ol>"); } html.push("<li>" + formatInlineMd(olm[1]) + "</li>"); continue; }
+          closeList(); html.push("<p>" + formatInlineMd(line) + "</p>");
+        }
+        closeList(); flushTable();
+        if (inCode) html.push("<pre><code>" + escapeHtml(codeBuf.join("\n")) + "</code></pre>");
+        return html.join("\n");
+      }
+
+      /* Router: Home vs 720px Article View vs Raw .md View */
+      var viewHome = document.getElementById("view-home");
+      var viewArticle = document.getElementById("view-article");
+      var navItems = Array.prototype.slice.call(document.querySelectorAll(".nav-item[data-route]"));
+
+      function setActiveNav(routeKey) {
+        navItems.forEach(function (el) {
+          el.classList.toggle("active", el.getAttribute("data-route") === routeKey);
+        });
+      }
+
+      function renderReadMore(excludeKey) {
+        var rmEl = document.getElementById("art-read-more");
+        if (!rmEl) return;
+        var keys = Object.keys(GUIDES).filter(function (k) { return k !== excludeKey; }).slice(0, 4);
+        rmEl.innerHTML = keys.map(function (k) {
+          var g = GUIDES[k];
+          return (
+            '<article class="story-card" data-route="' + k + '">' +
+              '<div class="thumb-frame"><img src="' + escapeHtml(g.cover || "./assets/images/cover-lead-muse-vm.webp") + '" alt="' + escapeHtml(g.title) + '" loading="lazy" decoding="async"></div>' +
+              '<span class="kicker">' + escapeHtml(g.kicker) + '</span>' +
+              '<h3 class="story-title">' + escapeHtml(g.title) + '</h3>' +
+              '<div class="meta-line">' + escapeHtml(g.meta) + '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      function navigateTo(route, pushHash) {
+        var moreMenu = document.getElementById("nav-more-menu");
+        if (moreMenu) moreMenu.classList.remove("open");
+
+        if (!route || route === "home") {
+          viewHome.classList.add("active");
+          viewArticle.classList.remove("active");
+          setActiveNav("home");
+          if (pushHash !== false) history.replaceState(null, "", "#home");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        if (route === "updates") {
+          viewHome.classList.add("active");
+          viewArticle.classList.remove("active");
+          setActiveNav("updates");
+          var sec = document.getElementById("home-latest-section");
+          if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+          return;
+        }
+
+        if (route.indexOf("md:") === 0) {
+          var path = route.slice(3);
+          viewHome.classList.remove("active");
+          viewArticle.classList.add("active");
+          setActiveNav("");
+          document.getElementById("art-crumb").textContent = path.replace(/^\.\//, "");
+          document.getElementById("art-kicker").textContent = "RAW MARKDOWN";
+          document.getElementById("art-title").textContent = path.replace(/^\.\//, "");
+          document.getElementById("art-lead").textContent = "教學包原始 Markdown 文件直讀檢視。";
+          document.getElementById("art-meta").textContent = "檔案路徑：" + path;
+          document.getElementById("art-actions").innerHTML = '<a class="hairline-btn" href="' + escapeHtml(path) + '" target="_blank" rel="noopener noreferrer">開啟原始檔 ↗</a>';
+          var rawCoverWrap = document.getElementById("art-cover-wrap");
+          if (rawCoverWrap) rawCoverWrap.style.display = "none";
+          document.getElementById("art-body").innerHTML = "<p>載入文件中...</p>";
+          renderReadMore("");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+          if (window.location.protocol === "file:" || !window.fetch) {
+            document.getElementById("art-body").innerHTML = '<div class="ed-note warn">本機 <code>file://</code> 模式受瀏覽器安全限制無法非同步讀取外部 <code>.md</code>，請改為線上網站瀏覽或直接開啟上方「原始檔」連結。</div>';
+            return;
+          }
+          window.fetch(encodeURI(path))
+            .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.text(); })
+            .then(function (txt) {
+              document.getElementById("art-body").innerHTML = renderMarkdown(txt);
+              document.getElementById("art-actions").innerHTML =
+                '<button class="hairline-btn" type="button" id="copy-raw-md-btn">複製全文</button>' +
+                '<a class="hairline-btn" href="' + escapeHtml(path) + '" target="_blank" rel="noopener noreferrer">開新分頁 ↗</a>';
+              var cpBtn = document.getElementById("copy-raw-md-btn");
+              if (cpBtn) cpBtn.addEventListener("click", function () { copyText(txt, cpBtn); });
+            })
+            .catch(function () {
+              document.getElementById("art-body").innerHTML = '<div class="ed-note danger">無法載入該檔案，請點擊上方「開新分頁」檢視。</div>';
+            });
+          return;
+        }
+
+        var g = GUIDES[route];
+        if (g) {
+          viewHome.classList.remove("active");
+          viewArticle.classList.add("active");
+          setActiveNav(g.nav);
+          document.getElementById("art-crumb").textContent = g.crumb;
+          document.getElementById("art-kicker").textContent = g.kicker;
+          document.getElementById("art-title").textContent = g.title;
+          document.getElementById("art-lead").textContent = g.lead;
+          document.getElementById("art-meta").textContent = g.meta;
+          document.getElementById("art-actions").innerHTML =
+            '<button class="hairline-btn" type="button" data-route="md:' + escapeHtml(g.rawMd) + '">檢視完整 .md 原文</button>';
+          var coverWrap = document.getElementById("art-cover-wrap");
+          var coverImg = document.getElementById("art-cover-img");
+          var coverCap = document.getElementById("art-cover-cap");
+          if (coverWrap && coverImg && g.cover) {
+            coverImg.src = g.cover;
+            coverImg.alt = g.title;
+            if (coverCap) coverCap.textContent = g.caption || "";
+            coverWrap.style.display = "block";
+          } else if (coverWrap) {
+            coverWrap.style.display = "none";
+          }
+          document.getElementById("art-body").innerHTML = g.html();
+          renderReadMore(route);
+          if (pushHash !== false) history.replaceState(null, "", "#" + route);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      /* Global Delegated Clicks */
+      document.addEventListener("click", function (ev) {
+        var copyBtn = ev.target && ev.target.closest ? ev.target.closest("[data-copy-id]") : null;
+        if (copyBtn) {
+          var target = document.getElementById(copyBtn.getAttribute("data-copy-id"));
+          if (target) copyText(target.textContent, copyBtn);
+          return;
+        }
+        var routeEl = ev.target && ev.target.closest ? ev.target.closest("[data-route]") : null;
+        if (routeEl) {
+          if (ev.target.closest && ev.target.closest("a[target='_blank']")) return;
+          ev.preventDefault();
+          navigateTo(routeEl.getAttribute("data-route"), true);
+        }
+      });
+
+      /* Announcement Close & More Menu */
+      var annClose = document.getElementById("announce-close");
+      if (annClose) {
+        annClose.addEventListener("click", function () {
+          document.getElementById("announce-bar").style.display = "none";
+        });
+      }
+      var moreBtn = document.getElementById("nav-more-btn");
+      var moreMenu = document.getElementById("nav-more-menu");
+      if (moreBtn && moreMenu) {
+        moreBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var open = moreMenu.classList.toggle("open");
+          moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        document.addEventListener("click", function () {
+          moreMenu.classList.remove("open");
+          moreBtn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      /* Home Feed Filters */
+      Array.prototype.slice.call(document.querySelectorAll(".source-tab")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeSource = btn.getAttribute("data-source") || "all";
+          Array.prototype.slice.call(document.querySelectorAll(".source-tab")).forEach(function (b) {
+            b.classList.toggle("active", b === btn);
+          });
+          renderUpdatesViews();
+        });
+      });
+      var homeSearch = document.getElementById("home-feed-search");
+      if (homeSearch) {
+        homeSearch.addEventListener("input", function () {
+          feedKeyword = homeSearch.value || "";
+          renderUpdatesViews();
+        });
+      }
+
+      /* Starter Skill Copy Action */
+      var bandCopyBtn = document.getElementById("band-copy-starter");
+      if (bandCopyBtn) {
+        bandCopyBtn.addEventListener("click", function () { copyText(STARTER_SKILL_TEXT, bandCopyBtn); });
+      }
+
+      /* Full-screen Command Search */
+      var searchBackdrop = document.getElementById("search-backdrop");
+      var searchInput = document.getElementById("search-dialog-input");
+      var searchResults = document.getElementById("search-results");
+
+      function renderSearchHits(q) {
+        var kw = (q || "").trim().toLowerCase();
+        var hits = [];
+        Object.keys(GUIDES).forEach(function (k) {
+          var g = GUIDES[k];
+          var txt = (g.title + " " + g.lead + " " + g.kicker).toLowerCase();
+          if (!kw || txt.indexOf(kw) !== -1) {
+            hits.push({ kind: "教學指南", title: g.title, desc: g.lead, route: k });
+          }
+        });
+        (updatesData.items || []).forEach(function (it) {
+          var txt = (it.title + " " + it.summary + " " + it.source + " " + (it.tags || []).join(" ")).toLowerCase();
+          if (!kw || txt.indexOf(kw) !== -1) {
+            hits.push({ kind: it.source + " · " + (it.category || ""), title: it.title, desc: it.summary, url: it.url });
+          }
+        });
+        if (!hits.length) {
+          searchResults.innerHTML = '<div style="padding:1.25rem;color:var(--ink-muted);font-size:0.88rem;">找不到相關內容。</div>';
+          return;
+        }
+        searchResults.innerHTML = hits.slice(0, 12).map(function (h) {
+          if (h.route) {
+            return '<button class="search-hit" type="button" data-search-route="' + h.route + '"><div class="search-hit-kind">' + escapeHtml(h.kind) + '</div><div class="search-hit-title">' + escapeHtml(h.title) + '</div><div class="search-hit-desc">' + escapeHtml(h.desc) + '</div></button>';
+          }
+          return '<a class="search-hit" href="' + escapeHtml(h.url) + '" target="_blank" rel="noopener noreferrer"><div class="search-hit-kind">' + escapeHtml(h.kind) + '</div><div class="search-hit-title">' + escapeHtml(h.title) + '</div><div class="search-hit-desc">' + escapeHtml(h.desc) + '</div></a>';
+        }).join("");
+      }
+
+      function openSearch() {
+        searchBackdrop.classList.add("open");
+        renderSearchHits(searchInput.value);
+        window.setTimeout(function () { searchInput.focus(); }, 30);
+      }
+      function closeSearch() { searchBackdrop.classList.remove("open"); }
+
+      document.getElementById("open-search").addEventListener("click", openSearch);
+      document.getElementById("close-search").addEventListener("click", closeSearch);
+      searchBackdrop.addEventListener("click", function (ev) { if (ev.target === searchBackdrop) closeSearch(); });
+      searchInput.addEventListener("input", function () { renderSearchHits(searchInput.value); });
+      searchResults.addEventListener("click", function (ev) {
+        var btn = ev.target && ev.target.closest ? ev.target.closest("[data-search-route]") : null;
+        if (btn) {
+          closeSearch();
+          navigateTo(btn.getAttribute("data-search-route"), true);
+        }
+      });
+      document.addEventListener("keydown", function (ev) {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") { ev.preventDefault(); openSearch(); }
+        if (ev.key === "Escape" && searchBackdrop.classList.contains("open")) closeSearch();
+      });
+
+      /* Load updates.json dynamically */
+      if (window.fetch && window.location.protocol !== "file:") {
+        window.fetch("./updates.json?t=" + Date.now())
+          .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+          .then(function (json) { if (json && Array.isArray(json.items)) updatesData = json; renderUpdatesViews(); })
+          .catch(function () { renderUpdatesViews(); });
+      } else {
+        renderUpdatesViews();
+      }
+
+      /* Initial Hash Route */
+      var initHash = (window.location.hash || "").replace(/^#/, "");
+      if (initHash && GUIDES[initHash]) {
+        navigateTo(initHash, false);
+      }
+    })();
+  </script>
+</body>
+</html>
