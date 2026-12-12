@@ -1,0 +1,60 @@
+name: Deploy Muse to Cloudflare Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: muse-pages-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Prepare public static files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/muse-public"
+          git ls-files -z -- index.html '*.md' updates.json catalog.json assets/ templates/ | while IFS= read -r -d '' file; do
+            case "$file" in
+              index.html|[0-9][0-9]_*.md|README.md|updates.json|catalog.json|assets/*|templates/my-first-skill/SKILL.md)
+                test -f "$file" && test ! -L "$file"
+                mkdir -p "$RUNNER_TEMP/muse-public/$(dirname "$file")"
+                cp -- "$file" "$RUNNER_TEMP/muse-public/$file"
+                ;;
+            esac
+          done
+          test -s "$RUNNER_TEMP/muse-public/index.html"
+          test -s "$RUNNER_TEMP/muse-public/updates.json"
+          test -s "$RUNNER_TEMP/muse-public/catalog.json"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/muse-public/version.txt"
+      - name: Deploy existing Pages project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: d0196ecc8da11b8e36d14c69750b5ca8
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Configure CLOUDFLARE_API_TOKEN in repository Actions secrets."
+            exit 1
+          fi
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/muse-public" --project-name=muse-tutorial-kit --branch=main --commit-hash="$GITHUB_SHA"
+      - name: Verify production version
+        run: |
+          for attempt in {1..12}; do
+            if [ "$(curl -fsS "https://muse-tutorial-kit.pages.dev/version.txt?v=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+              curl -fsS -o /dev/null https://muse-tutorial-kit.pages.dev/
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Production commit verification failed."
+          exit 1
