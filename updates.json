@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11",
+  "lastUpdated": "2026-12-21",
   "siteUrl": "https://muse-tutorial-kit.pages.dev",
   "sources": [
     "X (Twitter)",
@@ -183,6 +183,336 @@
       "tags": ["歐盟上線", "官方公告", "可用地區"],
       "image": "./assets/images/topic-community-xhs.webp",
       "url": "https://x.com/Muse/status/2129940740986098044"
+    },
+    {
+      "id": "2026-12-14-01",
+      "date": "2026-12-14",
+      "source": "X (Twitter)",
+      "category": "使用技巧",
+      "title": "把 Muse Ember 1.1 免費額度接入 Codex／Claude Code 避坑：取消勾選付費模型",
+      "summary": "X 社群實戰提醒：muse-ember-1.1 於 12 月 15 日前限時免費（新帳號另贈 $20 額度，須於 2027/1/1 前用完），但官方範例預設常帶入收費的 muse-wonder-1.0。接入第三方路由或 CLI 代理時務必僅勾選 muse-ember-1.1、取消勾選 muse-wonder-1.0 與 muse-image-1.0，並設定 $20 以下用量上限防誤扣費；Windows 用戶勿直接套用 Mac 專用指令。",
+      "tags": ["Muse Ember 1.1", "API避坑", "Codex"],
+      "image": "./assets/images/topic-ember-model.webp",
+      "url": "https://x.com/nana_ai_diary/status/2130648658324730338"
+    },
+    {
+      "id": "2026-12-14-02",
+      "date": "2026-12-14",
+      "source": "X (Twitter)",
+      "category": "使用技巧",
+      "title": "進階玩家實測：在 Muse Secure VM 的 /workspace/tools 安裝自訂 CLI 並稽核工具呼叫日誌",
+      "summary": "Federico Viticci 分享進階探索：消費版 Muse App 預設介面極簡，但進階用戶可在雲端 VM 的 /workspace/tools 資料夾自行安裝 CLI 工具，並調閱完整的工具呼叫日誌（tool calls log）、雲端瀏覽器點擊動作與自我評估過程，兼顧日常易用與工程除錯透明度。",
+      "tags": ["Secure VM", "自訂CLI", "日誌稽核"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://x.com/viticci/status/2103942910165287369"
+    },
+    {
+      "id": "2026-12-14-03",
+      "date": "2026-12-14",
+      "source": "X (Twitter)",
+      "category": "新功能",
+      "title": "Meta Muse 官方宣布正式開放香港（Hong Kong）使用",
+      "summary": "Meta Muse 官方帳號於 2026 年 12 月 10 日公告正式登陸香港，香港用戶現可透過 iOS、Android App 與 muse.ai 網頁版啟用個人 AI 代理；這是繼 12 月 7 日開放歐盟 27 國後，Muse 在亞太市場的關鍵跨區擴展。",
+      "tags": ["香港上線", "官方公告", "可用地區"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://x.com/Muse/status/2130847074552103313"
+    },
+    {
+      "id": "2026-12-14-04",
+      "date": "2026-12-14",
+      "source": "YouTube / Reddit",
+      "category": "使用技巧",
+      "title": "12 個 Muse 省 Token 與自動化實戰：短對話搭 Spaces、設排程截止日、免費跑 IG/FB 私訊觸發",
+      "summary": "社群實測指出把整個專案擠在單一超長對話會因反覆重讀歷史狂燒 Token；因永久規則與 Spaces 具備跨對話狀態，建議頻繁開新視窗接續任務。另提醒背景排程勿設高頻輪詢（如每 10 分鐘），且免費版即可用的 IG/FB 留言觸發自動私訊務必設定結束日期，定期下達 Token 支出稽核揪出遺忘的背景任務。",
+      "tags": ["省Token", "Spaces", "IG/FB私訊自動化"],
+      "image": "./assets/images/cover-01-prompting.webp",
+      "url": "https://www.youtube.com/watch?v=7pQQo8Hy_8I"
+    },
+    {
+      "id": "2026-12-14-05",
+      "date": "2026-12-14",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 熱門技能 muse-video-prompt-skill（648 Stars）：Muse Video 六段式提示詞與多段接續",
+      "summary": "針對 Muse 內建影片生成單條 10 秒硬上限與鎖臉較弱的限制，該開源 Skill（MIT 授權）提供六段式提示詞範本、透過 resume_from_snapshot_id 串接多段並以 ffmpeg 無損拼接 30 秒以上長片，搭配本地 extract_frames.py 抽幀驗收；並實測揭露參考圖檔名必須為純 ASCII，含中文檔名將遭上游 400 拒絕。",
+      "tags": ["Muse Video", "SKILL.md", "抽幀驗證"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://github.com/masonmosen/muse-video-prompt-skill"
+    },
+    {
+      "id": "2026-12-14-06",
+      "date": "2026-12-14",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源防護技能 muse-active-learning-en：2 輪熔斷止損與密鑰脫敏機制",
+      "summary": "純 Markdown 無執行腳本（MIT 授權），安裝於 ~/.muse/skills/muse-active-learning/。規範 Muse 卡關時依「分類阻礙 → 查閱 memory/methods.md → 先脫敏 API Key、密碼與本機路徑再做最多 2 輪安全外部檢索 → 人工核准後執行」恢復任務，杜絕無限重試燒 Token，並設下使用 ≥5 次且改進 ≥2 次才預覽 Diff 升級為獨立 Skill 的門檻。",
+      "tags": ["主動學習", "熔斷止損", "資安脫敏"],
+      "image": "./assets/images/cover-02-security.webp",
+      "url": "https://github.com/Yasirhm13/muse-active-learning-en"
+    },
+    {
+      "id": "2026-12-14-07",
+      "date": "2026-12-14",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源 MCP 橋接與技能 muse-mcp：Claude Code 串接 muse.ai 生圖、1,200 音色與單項微調",
+      "summary": "以 Go 實作的本機 MCP Server／CLI 與 muse 技能包（SKILL.md、image.md、video.md、speech.md），透過獨立 Chrome Profile 連線個人 muse.ai 帳號，支援儲存角色參考並以 --change／--keep 保留構圖做單項修改，同時整理出 1,200 種語音不支援情緒標籤、須靠 speed（1–200）與口語停頓詞控制語氣的實戰規格，且保留 muse_decide_approval 人工把關。",
+      "tags": ["MCP", "Muse Image", "語音合成"],
+      "image": "./assets/images/cover-04-skillmd.webp",
+      "url": "https://github.com/dtthaison/muse-mcp"
+    },
+    {
+      "id": "2026-12-14-08",
+      "date": "2026-12-14",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Muse Code 內建 3D 網格生成（Nano／Pro）與 Blender 自動綁骨工作流",
+      "summary": "Meta 官方開發者部落格宣布 Muse Code 全訂閱方案內建貼圖 3D 生成工具（Everyday 方案每 5 小時約可建立 30 個 Nano 模型，高階方案開放 Pro 精度），Muse Wonder、Spark 與 Ember 皆可呼叫並指定低多邊形面數；官方亦示範讓 Muse Wonder Full 搭配 Mesh2Motion 骨架與 Blender 自動權重產出動畫網頁檢視器。",
+      "tags": ["Muse Code", "3D生成", "Blender"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://dev.meta.ai/resources/blog/build-3d-models-with-muse-code"
+    },
+    {
+      "id": "2026-12-14-09",
+      "date": "2026-12-14",
+      "source": "GitHub / 實測部落格",
+      "category": "連接器",
+      "title": "Meta 開源硬體 SDK muse-gadget-sdk（3.2k Stars）與 Muse Home Link／CarPlay 生態擴展",
+      "summary": "Meta 官方於 GitHub 開源 muse-gadget-sdk（Apache-2.0），並於 gadgets.muse.ai 推出基於 ESP32-C5 的 Muse Home Link（USB-C 連 Wi-Fi 6，目前限美國訂閱戶申請），搭配社群 Skill 可讓 Muse 透過本地 HTTP API 控制 Philips Hue、Sonos、Apple TV 等設備；同期 Muse 亦上線 Apple CarPlay 車載語音對話（須先點擊螢幕開啟）。",
+      "tags": ["Muse Home Link", "CarPlay", "硬體SDK"],
+      "image": "./assets/images/cover-05-resources.webp",
+      "url": "https://github.com/facebookincubator/muse-gadget-sdk"
+    },
+    {
+      "id": "2026-12-17-01",
+      "date": "2026-12-17",
+      "source": "X (Twitter)",
+      "category": "新功能",
+      "title": "Meta Muse 正式登陸 Windows 桌面版，同步擴展台灣、紐西蘭與印度（WhatsApp 串接）",
+      "summary": "Meta 於 2026 年 12 月 15 日正式推出 Muse for Windows 桌面版（Microsoft Store 官方發行，需 Windows 10 19041.0 以上、約 323.9 MB），延續背景執行、Activity Log 與對外動作審批防護；同期 Muse 亦陸續開放台灣（支援繁體中文與 48 小時內兌換邀請碼雙方各領 10 億 Token）、紐西蘭及印度（含 WhatsApp 串接）。",
+      "tags": ["Windows 版", "台灣上線", "跨區開放"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://x.com/Muse/status/2132871658432233952"
+    },
+    {
+      "id": "2026-12-17-02",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Muse 正式上線 Meta AI 智慧眼鏡 Beta（美國首發）：自訂喚醒詞免持執行背景任務",
+      "summary": "Meta 於 2026 年 12 月 16 日起向美國用戶分批開放 Ray-Ban Meta 等 AI 智慧眼鏡的 Muse Beta 測試。佩戴者可在 Meta AI App 裝置設定將預設助理切換為 Muse，直接以自訂喚醒詞呼叫、授權眼鏡相機與麥克風並在背景派工，同時延續跨裝置對話與連接器記憶；存取敏感資料仍須解鎖手機，且遮擋錄影 LED 燈將強制停用相機。",
+      "tags": ["AI眼鏡", "Ray-Ban Meta", "免持語音"],
+      "image": "./assets/images/topic-muse-image.webp",
+      "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us"
+    },
+    {
+      "id": "2026-12-17-03",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "連接器",
+      "title": "Muse for Small Business 新增 Adobe、HubSpot、Zendesk 等 7 大連接器並測試 Meta One 團隊版",
+      "summary": "Meta 於 12 月 10 日為商業版 Muse 新增 Adobe（含 Express／Photoshop／Lightroom／Acrobat）、HubSpot、Zendesk、Hootsuite、Gusto、Xero 與即將上線的 Airtable 共 7 項企業連接器，串聯 CRM、行銷與財會工作區並維持發布與付款人工核准；同時啟動於 Meta One 專業方案（$14.99／月起）免費測試更高用量與最多 20 人團隊空間。",
+      "tags": ["HubSpot", "Adobe", "Meta One"],
+      "image": "./assets/images/cover-02-security.webp",
+      "url": "https://techcrunch.com/2026/12/10/muse-now-integrates-with-adobe-hubspot-and-more-business-platforms"
+    },
+    {
+      "id": "2026-12-17-04",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "Muse Code 官方擴展指南：4 大 Skill 載入路徑、/migrate 遷移與 4 個背景 Observer 代理",
+      "summary": "Meta 開發者文件系統化整理 Muse Code 的擴展機制：除支援 ~/.agents/skills、~/.claude/skills、~/.codex/skills 與 $XDG_CONFIG_HOME/muse/skills 載入外，可直接執行 muse skills import --from claude／codex 或 /migrate 匯入既有記憶與 MCP；預設啟動 4 個背景 Observer Agents 稽核品質（會消耗額外 Token），並提供 17 個 Hook 事件與 muse exec --json CI 無頭模式。",
+      "tags": ["Muse Code", "SKILL.md", "Observer"],
+      "image": "./assets/images/cover-04-skillmd.webp",
+      "url": "https://dev.meta.ai/docs/muse-code/extending#skills"
+    },
+    {
+      "id": "2026-12-17-05",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源工具 muse-cli：透過 Noise-XX WebSocket 從終端機與 OpenTUI 全螢幕操控 muse.ai",
+      "summary": "開發者 nikships 開源 muse-cli（MIT 授權），支援 macOS／Linux／Windows 一鍵安裝，透過 HTTPS 與 Noise-XX WebSocket 直連個人 muse.ai Secure VM，完整涵蓋 457 個 Gateway 方法：終端機收發對話、Side Chats 管理、匯出 Spaces 為獨立 HTML、控制排程任務、Muse Mail、即時語音通話，並內附 ~/.agents/skills/muse-cli SKILL.md 供其他 AI 代理呼叫。",
+      "tags": ["muse-cli", "OpenTUI", "終端操控"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://github.com/nikships/muse-cli"
+    },
+    {
+      "id": "2026-12-17-06",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源偵測技能 muse-skill-scout：用 fxtwitter 實測讚數／書籤與掃描 SKILL.md 資安紅旗",
+      "summary": "針對 X 上大量流傳的 Muse Skill 推薦帖，HUANG-J-J 開源 muse-skill-scout（MIT 授權），自動結合 X 搜尋與 fxtwitter 公開 API 過濾出讚數 ≥20、書籤 ≥5 的高口碑倉庫（書籤權重為讚數 3 倍），並掃描各倉庫 SKILL.md 是否含 curl | sh、讀取 Cookie／auth_token、明文密鑰或 Prompt Injection 等紅旗警示，僅輸出排行報告絕不自動安裝。",
+      "tags": ["Skill稽核", "資安紅旗", "fxtwitter"],
+      "image": "./assets/images/cover-02-security.webp",
+      "url": "https://github.com/HUANG-J-J/muse-skill-scout"
+    },
+    {
+      "id": "2026-12-17-07",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源運用套件 muse-agent-operations-kit（v2.0）：五步閉環根治 AI「下次會注意」空頭支票",
+      "summary": "Chisiki1 開源之 MIT 授權運用規範（日／英文版），讓 Muse 讀入後分 Phase 0～5 漸進建立自我改善機制：將每次指正拆為「記錄失誤 → 根因分類 → 改寫規則檔 → 回讀確認已寫入 → 下次任務驗證效果」五步閉環，並定期修剪失效規則、防範外部網頁 Prompt Injection；倉庫另附兩份一般程式碼潛在缺陷導出與修正驗證 Skill 文件。",
+      "tags": ["自我改善", "規則治理", "Prompt防護"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://github.com/Chisiki1/muse-agent-operations-kit"
+    },
+    {
+      "id": "2026-12-17-08",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源技能 muse-grok-x-search：用 Grok Build CLI 補足 Muse 原生缺少 X 搜尋的短板",
+      "summary": "Muse 原生社群搜尋支援 Instagram、Facebook 與 Threads，但無法直接即時檢索 X（Twitter）。kgmkm 開源 muse-grok-x-search（MIT 授權），安裝至 ~/workspace/custom-skills/grok_x_search/ 後，透過呼叫 xAI Grok Build CLI 內建的 x_search 工具與裝置碼一次登入即可用自然語言查核 X 公開討論與最新輿情，文中亦附日本當地搜尋與 SearXNG／RustXNG 實測比較。",
+      "tags": ["X搜尋", "Grok CLI", "custom-skills"],
+      "image": "./assets/images/cover-05-resources.webp",
+      "url": "https://github.com/kgmkm/muse-grok-x-search"
+    },
+    {
+      "id": "2026-12-17-09",
+      "date": "2026-12-17",
+      "source": "X (Twitter)",
+      "category": "Skill",
+      "title": "X 破萬書籤實戰清單：從初心者到高階玩家的 7 個 Muse 強化技能組合",
+      "summary": "X 創作者 @edosan_ai 整理獲 58.7 萬瀏覽與 1.06 萬書籤的分級技能組合，主打直接把清單貼給 Muse 自動安裝設定：初階先補齊 Parallel MCP（免 Key 一次比對 20 頁）、Grok X 搜尋與 UI/UX Pro Max 設計模板；中階導入 Scrapling 破防爬蟲與 nuwa-skill 蒸餾專家思維；進階以 muse-video-prompt-skill 突破 10 秒片長限制並串接 Concat 全自動剪輯。",
+      "tags": ["Skills清單", "Parallel MCP", "分級導入"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://x.com/edosan_ai/status/2131720739049160825"
+    },
+    {
+      "id": "2026-12-17-10",
+      "date": "2026-12-17",
+      "source": "小紅書 / 中文社群",
+      "category": "使用技巧",
+      "title": "台灣上線實戰對照：官方下載三驗與 Windows 雲端網頁版／開源沙盒橋接 MuseLink 選型",
+      "summary": "針對台灣於 12 月 10 日正式開放後常見混淆，數位時代與 Whoops SEO 整理實用選型指南：在 App Store／Google Play 務必認明開發商「Meta Platforms, Inc.」避免同名仿冒 App，新帳號 48 小時內可在設定兌換邀請碼雙方各得 10 億永久 Token；Windows 用戶除剛上線的官方桌面版與網頁版外，若需安全讀寫本機專案目錄亦可評估開源 MIT 專案 Aenvo/MuseLink 的寫受限沙盒與 PIN 審批方案。",
+      "tags": ["台灣指南", "邀請碼", "MuseLink"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://www.bnext.com.tw/article/93457/muse-download-official-app"
+    },
+    {
+      "id": "2026-12-17-11",
+      "date": "2026-12-17",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源專案 muse-spark-code：將 Muse Spark 透過 ACP 接入 Zed、JetBrains、Neovim 與 VS Code",
+      "summary": "RandyNorthrup 開源的跨編輯器整合套件（MIT 授權），支援透過 Muse Code CLI 或 Model API 將 Muse Spark 接入 Zed、JetBrains IDE、Neovim、Emacs（ACP 協定）以及 Cursor、Windsurf、VSCodium 與 VS Code，內建即時子代理關係圖、開發伺服器瀏覽器檢查、ESP32 硬體技能、MCP 與 15 種語系。",
+      "tags": ["IDE整合", "ACP協定", "Muse Spark"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://github.com/RandyNorthrup/muse-spark-code"
+    },
+    {
+      "id": "2026-12-21-01",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Meta 正式發布 Muse Image 2 與 Muse Video 2，同步釋出官方代理工作流 SKILL.md",
+      "summary": "Meta 開發者部落格宣布 Muse Image 2 與 Muse Video 2 上線 Meta Model API 與 Muse Code（同步進駐 Adobe Firefly、fal、Higgsfield 與 Runway）。Muse Image 2 強化多圖角色一致性、資訊圖表文字準確度與自然語言局部編修；Muse Video 2 支援 4～30 秒 720p 影片與 6 種畫幅（21:9～9:16）、原生音畫同步、片段延續與影片對影片編輯，並提供官方 image-generation.md／muse-video-2-guide.md 技能檔及 5 組 Cookbook 範本。",
+      "tags": ["Muse Video 2", "Muse Image 2", "官方Skill"],
+      "image": "./assets/images/topic-muse-image.webp",
+      "url": "https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2"
+    },
+    {
+      "id": "2026-12-21-02",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Meta 開源 30B 本地代理模型 Muse Glimmer 與零 API Key 引擎 muse-inference",
+      "summary": "Meta 釋出採 Apache 2.0 授權的 30B 多模態開源模型 Muse Glimmer（專為長程本地代理與工具故障恢復打造，MCP Atlas 達 75.5、SWE-Bench Verified 76.0），並開源基於 ExecuTorch 與 DFlash2 投機解碼的 muse-inference CLI。支援 Apple Silicon、NVIDIA CUDA 13.2 與 AMD ROCm 10.0 單卡本機執行，只要兩行指令即可拉取 glimmer_1_5 並一鍵啟動連接 Muse Code、OpenCode、Hermes Agent 或 Open WebUI，搭配 --kv-storage q4_gs32_zpf16 可將注意力 KV 快取記憶體壓縮至約三分之一。",
+      "tags": ["Muse Glimmer", "本地部署", "muse-inference"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://dev.meta.ai/docs/muse-glimmer/muse-inference"
+    },
+    {
+      "id": "2026-12-21-03",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Muse Realtime Voice API 上線：以「無障礙樹文字清單」取代全螢幕截圖，大幅降低 Mac 語音控管延遲",
+      "summary": "Meta 推出支援 200+ 音色與 11 種語言（含中文）的即時語音對語音模型 muse-realtime-voice-1.0（每分鐘 $0.02、單次對話最長 60 分鐘），可透過客戶端委派驅動無頭模式 muse exec --json 邊聊邊改程式，或由伺服器端委派給 muse-ember-1.1 處理工具呼叫。官方 Mac 語音電腦操控 Cookbook 更示範讀取 macOS Accessibility Tree 編號元素清單（例如直接呼叫 click(element: 3)）取代每輪上傳高解析截圖與像素猜座標，顯著縮短反應時間。",
+      "tags": ["Realtime Voice", "無障礙樹", "Mac控管"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice"
+    },
+    {
+      "id": "2026-12-21-04",
+      "date": "2026-12-21",
+      "source": "X (Twitter)",
+      "category": "使用技巧",
+      "title": "X 實戰解析 Muse Video 2 音樂影片工作流：分軌對嘴、5 秒尾幀接續與具體空間提示詞",
+      "summary": "搶先實測創作者 @techhalla 於 X 分享 Muse Video 2 完整 MV 製作六步法：先生成樂團主鏡頭再產出 8 個機位起始幀、為鼓手與主唱各自指派獨立音軌實現精準對嘴與踩點、以 5 秒為單位將上一段末幀作為下段首幀接續、提示詞精確寫明鈸與左右手位置等空間細節，最後混入紀錄片式 B-roll 並依鼓點剪輯。另有實測建議以 15 秒搭配 extend 取代單次 30 秒直出，並在動作戲將角色固定於畫面左右側防漂移。",
+      "tags": ["Muse Video 2", "分軌對嘴", "尾幀接續"],
+      "image": "./assets/images/cover-01-prompting.webp",
+      "url": "https://x.com/techhalla/status/2133323010308477261"
+    },
+    {
+      "id": "2026-12-21-05",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源全家桶 muse-starter：140 個 Skills＋36 個子代理與 ai-tutor 自我測試閉環",
+      "summary": "barkleesanders 移植並擴充的 Muse 實戰入門套件，內含 140 個帶 SKILL.md 與 skill.yaml 描述檔的技能、36 份專家子代理簡報、22 個指令範本及 SOUL.md／MEMORY.md 起始模板。安裝腳本內建 --preflight 衝突檢查且預設採 --mode discoverable，僅將安全技能放進 ~/workspace/custom-skills/、高風險（具排程／金流／部署能力）技能鎖在純參考庫待人工啟用；並附 ai-tutor 技能以實機探針持續複測防止技能隨工具變動失效。",
+      "tags": ["muse-starter", "ai-tutor", "SKILL.md"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://github.com/barkleesanders/muse-starter"
+    },
+    {
+      "id": "2026-12-21-06",
+      "date": "2026-12-21",
+      "source": "X (Twitter)",
+      "category": "Skill",
+      "title": "X 社群熱傳（140+ 書籤）9 款 Muse 強化工具生態：MCP 閘道、過審捏臉模板與代碼驅動 MV",
+      "summary": "X 創作者 @half_of_snow 彙整中文社群高熱度 Muse GitHub 生態工具，包含一鍵導入技能與子代理的 muse-starter、防幻覺實戰庫 muse-skills、打通本地 MCP 的 muse-mcp-adapter、Claude Code 雙向調度橋接 muse-mcp、把對話磨合規範固化為技能的 ai-collaboration-rules，以及解決生圖過審與逐幀不漂移的捏臉模板及 code-driven-mv-skill，並示範直接把清單貼給 Muse 讓它自動挑揀安裝。",
+      "tags": ["社群清單", "MCP橋接", "過審提示詞"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://x.com/half_of_snow/status/2132863773463720321"
+    },
+    {
+      "id": "2026-12-21-07",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源桌面客戶端 muse-desktop（v0.5.0）：為 Muse Code 補齊 Git Worktree 與三段式電腦操控",
+      "summary": "開發者 EtienneLescot 以 Tauri＋React 打造的 Muse Code 圖形化桌面 Harness（支援 macOS Apple Silicon 已簽署 DMG 與 Windows x64），提供依專案資料夾分組對話、一鍵 Fork 至獨立 Git Worktree、即時摺疊工具呼叫流、Context 容量計量與一鍵壓縮、系統 Keychain 保管 Token 的 MCP 驗證及 / 技能自動補全；並整合開源 cua 驅動提供預設關閉（Off → Observe only → Observe and act）的可隨時撤銷電腦操控權限。",
+      "tags": ["Muse Code", "桌面客戶端", "Computer Use"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://github.com/EtienneLescot/muse-desktop"
+    },
+    {
+      "id": "2026-12-21-08",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源多帳號調度系統 muse4ai（2.0）：讓 Claude／Cursor 透過 MCP 派工給持久化 Muse 員工",
+      "summary": "andrew-babo 開源的本地優先桌面應用（MIT 授權，Windows 實測＋實驗性 Linux），將每個 Muse 帳號封裝為獨立保存 IDENTITY.md、SOUL.md、MEMORY.md、skills/ 與 30 份本機快照的 AI 員工（如 @scriptwriter）。本機開放 33 個 MCP 工具（127.0.0.1:47821/mcp）、REST /v1 與 19 條 CLI 指令供 Claude、ChatGPT 或 Cursor 分級（read／generate／staff）派工並附任務追蹤碼，支援 7 步驟無損跨帳號遷移員工記憶與技能。",
+      "tags": ["muse4ai", "MCP", "多代理調度"],
+      "image": "./assets/images/cover-04-skillmd.webp",
+      "url": "https://github.com/andrew-babo/muse4ai"
+    },
+    {
+      "id": "2026-12-21-09",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源短影音生產技能集 muse-video-skills：五道人工核准閘門與反 AI 漂移檢查",
+      "summary": "bungrahman 開源 7 款直式短影音（Shorts／TikTok／Reels）端到端製作 Skill（MIT 授權），涵蓋 Roblox 風 3D（Three.js）、火柴人 Canvas 2D、Remotion 動態圖表（/motion）、3D 單車小鎮、/hidup 活世界疊加層、/gantipresenter 主播替換與色鉛筆手繪風格。全部強制走「需求檢核 → 資產回讀確認 → 分鏡表預覽 → 製作 → 終檢」5 道人工 APPROVE 閘門，嚴格以「機位・鏡頭・光線」取代空泛的 cinematic 描述詞，避免渲染完才發現缺資產或走鐘。",
+      "tags": ["短影音工作流", "Remotion", "品質閘門"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://github.com/bungrahman/muse-video-skills"
+    },
+    {
+      "id": "2026-12-21-10",
+      "date": "2026-12-21",
+      "source": "GitHub / 實測部落格",
+      "category": "連接器",
+      "title": "GitHub 開源智慧家庭橋接 homeassistant-addon-muse-gadget：原生工具控管與主動推播通知",
+      "summary": "Josh-Archer 基於 Meta 官方 muse-gadget-sdk 開源的 Home Assistant OS 外掛（Apache-2.0），僅需初始 1 分鐘 BLE 配對即持久化金鑰並每 3 小時自動輪替權杖，向雲端 Muse 暴露 homeassistant.call_service、list_areas、get_energy 等 10 項具型別工具，可單句控制整個房間或查詢太陽能與耗電數據；內建分頁突破 96 KiB Noise 封包上限，並支援透過 Port 8099 Webhook（notify.muse）讓家中自動化主動傳訊息提醒 Muse。",
+      "tags": ["Home Assistant", "Gadget SDK", "智慧家庭"],
+      "image": "./assets/images/cover-05-resources.webp",
+      "url": "https://github.com/Josh-Archer/homeassistant-addon-muse-gadget"
     }
   ]
 }
