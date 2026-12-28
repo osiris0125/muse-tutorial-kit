@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-28",
   "siteUrl": "https://muse-tutorial-kit.pages.dev",
   "sources": [
     "X (Twitter)",
@@ -513,6 +513,138 @@
       "tags": ["Home Assistant", "Gadget SDK", "智慧家庭"],
       "image": "./assets/images/cover-05-resources.webp",
       "url": "https://github.com/Josh-Archer/homeassistant-addon-muse-gadget"
+    },
+    {
+      "id": "2026-12-28-01",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Meta 發布 Muse Network 與共享 Spaces：個人 AI 代理正式走向跨人協作與多人權限共編",
+      "summary": "Meta 宣布推出 Muse Network，可在側邊選單 Network 分頁或透過對話邀請伴侶、家人、密友與同事的個人 Muse，在背景自動協調日程、接送與專案追蹤（各人保有獨立記憶與隱私規則，後續將整合進 WhatsApp）；同期將 Spaces 升級為可設私密或公開的多人協作空間，適合共編採買清單、演唱會追蹤與活動靈感板。",
+      "tags": ["Muse Network", "Shared Spaces", "跨代理協作"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+    },
+    {
+      "id": "2026-12-28-02",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "資安與個人化",
+      "title": "Muse Network 安全架構揭密：抗量子混合 Noise 直連、讀寫分離與 Peer Cell 容器隔離",
+      "summary": "Meta 工程團隊公開 Muse Network 防範 Prompt Injection「致命三要素」的三道防線：1) 兩台 VM 採 TLS 外層包覆 ML-KEM-768＋P-521 抗量子混合 Noise 端對端直連，無中心訊息中繼伺服器，僅發放 5 分鐘有效入場券；2) 對話 Agent 僅讀不發，草稿經 SHA-256 鎖定後交由獨立審查模型與規則比對，並改採「對話內引用使用者原話」授權；3) 每場外部對話置於獨立 clone3＋Landlock＋eBPF Peer Cell 容器並納入漏洞賞金計畫。",
+      "tags": ["Peer Cell", "抗量子加密", "資安架構"],
+      "image": "./assets/images/cover-02-security.webp",
+      "url": "https://muse.ai/blog/how-we-built-muse-network"
+    },
+    {
+      "id": "2026-12-28-03",
+      "date": "2026-12-28",
+      "source": "小紅書 / 中文社群",
+      "category": "資安與個人化",
+      "title": "中文深度圖解 Muse Network 與共享 Spaces：關係驗證、三級權限與防套話邊界",
+      "summary": "XiaoHu.AI 發布圖文拆解指出，Muse Network 透過 Facebook 好友／IG 互關核對發起人身分，邀請金鑰藏於 URL # 片段（7 天過期、單次有效）；共享 Spaces 則提供「僅查看／可使用／可改代碼」三級協作權限，遇到需動用本人權限的按鈕（如代寄信件）會逐人詢問授權並由程式檢核把關，大幅降低多人協作誤觸權限風險。",
+      "tags": ["Spaces權限", "中文拆解", "隱私防護"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://xiaohu.ai/article/meta-muse-network"
+    },
+    {
+      "id": "2026-12-28-04",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Meta 正式發表 Muse Glimmer 1.5（30B 開源權重）：DeepSWE 躍升至 74.1%、單卡支援 1M 上下文",
+      "summary": "Meta AI Research 釋出 30B 稠密多模態模型 Muse Glimmer 1.5（Apache 2.0，支援文字／圖片／影片輸入），同架構下代理與程式能力大幅躍進：DeepSWE v1.1 從 1.0 的 4.4 跳升至 74.1、OSWorld v2.1 達 32.1、Terminal-Bench 4.1 達 34.9、AutomationBench 達 65.0，且 Siren AgentDojo 注入攻擊成功率降至 1.3%。提供 INT4（約 22.1 GiB）與 NVFP4（約 21.8 GiB）量化與 DFlash-2 投機解碼草稿模型，32 GB 記憶體即可跑滿 1M 上下文。",
+      "tags": ["Muse Glimmer 1.5", "DeepSWE", "本地部署"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://research.meta.ai/blog/muse-glimmer-1-5"
+    },
+    {
+      "id": "2026-12-28-05",
+      "date": "2026-12-28",
+      "source": "X (Twitter)",
+      "category": "使用技巧",
+      "title": "Artificial Analysis 實測 Muse Glimmer 1.5：Coding Agent 跑分 36 超越三倍大 MoE、單任務僅耗 11.8M Tokens",
+      "summary": "獨立評測 Artificial Analysis 於 X 公布：30B 的 Muse Glimmer 1.5（xhigh）在 Coding Agent Index 拿下 36 分，超越 95B 總參的 Mistral 5 Nano（31 分）且逼近 GLM-5.3-Flash（37 分），於 Muse Code 實測平均每任務僅消耗 11.8M Tokens（後者為 15.2M）。評測與社群實測亦提醒官方表單採 xhigh 對比 1.0 high，且純百科知識準確度較弱，建議定位為「工具與程式執行型」本地代理。",
+      "tags": ["Benchmark", "省Token", "模型選型"],
+      "image": "./assets/images/topic-ember-model.webp",
+      "url": "https://x.com/ArtificialAnlys/status/2135205780882104521"
+    },
+    {
+      "id": "2026-12-28-06",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "新功能",
+      "title": "Muse Code v1.5.5 重大更新：muse attach 跨終端附掛、PDF 分頁讀取與非阻塞背景工作流",
+      "summary": "Muse Code 1.5.5（12 月 23 日發布）全面改寫終端介面為 Session Protocol，支援用 muse attach 或 muse attach --stdio（macOS／Linux）跨終端與外部程式附掛執行中工作階段；背景工作流不再強制結束當前回合，可邊跑任務邊啟動下一個流程；並新增 PDF 指定頁碼讀取、/theme high-contrast、Windows Worktree 與平行沙盒修正，以及針對強制 git checkout／寫入 .mcp.json 與變動 Plugin Hook 的安全審查。",
+      "tags": ["Muse Code", "muse attach", "Windows修正"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://dev.meta.ai/docs/muse-code/changelog"
+    },
+    {
+      "id": "2026-12-28-07",
+      "date": "2026-12-28",
+      "source": "X (Twitter)",
+      "category": "新功能",
+      "title": "Meta 首席 AI 官盤點 12 月 13 項 Muse 大更新：覆蓋 50+ 國、Messenger、AI 眼鏡與實體生態",
+      "summary": "Meta 首席 AI 官 Alexandr Wang 於 X 總結 12 月連發清單（累積超過 47 萬瀏覽），涵蓋 Muse Video 2、Image 2、Ember 1.1、Glimmer 1.5、Realtime Voice API、Muse Network、Shared Spaces、Windows 桌面版、Small Business、Messenger、AI 眼鏡 Beta、專屬隨身裝置 Muse Charm 與突破 50 國開放，呈現從雲端代理、本地權重到跨裝置入口的完整生態版圖。",
+      "tags": ["12月總覽", "Muse Charm", "跨區開放"],
+      "image": "./assets/images/topic-community-xhs.webp",
+      "url": "https://x.com/alexandr_wang/status/2135950184710574230"
+    },
+    {
+      "id": "2026-12-28-08",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "連接器",
+      "title": "Meta Muse 正式進駐 Messenger 與 Facebook 聊天室，串齊 IG／WhatsApp 全通訊版圖並突破千萬用戶",
+      "summary": "TechCrunch 報導 Meta 將個人代理 Muse 直接帶入獨立 Messenger App 與 Facebook 聊天視窗，免下載獨立程式即可在原有社群對話內交辦比價、旅遊規劃與表單填寫，並串齊 IG 私訊、WhatsApp 與 Messenger 全平台（全球用戶已突破 1,000 萬，最熱門用途為購物代辦）；免費版具每週用量限制，進階 Power（$20／月）與 Maximum（$100／月）方案同步支援。",
+      "tags": ["Messenger", "社群入口", "定價方案"],
+      "image": "./assets/images/cover-05-resources.webp",
+      "url": "https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger"
+    },
+    {
+      "id": "2026-12-28-09",
+      "date": "2026-12-28",
+      "source": "YouTube / Reddit",
+      "category": "使用技巧",
+      "title": "10 個 Meta Muse 省時省錢實戰工作流：雙 Muse 旅伴分工、共享購物清單與退費／帳單稽核",
+      "summary": "YouTube 頻道 The Tech Girl 實測展示 10 個高頻生活自動化情境：讓雙方 Muse 透過 Muse Network 在不公開整份日曆下協調旅行日程、建立家庭共享 Spaces 採買清單、用 Muse Image 2 製作活動邀請卡與服飾試穿預覽、自動追蹤學校通知信件、核對電商退款入帳與議價降帳單，並對照評比 ChatGPT Dots、Claude Duet 等競品代理。",
+      "tags": ["生活自動化", "Muse Network", "退費稽核"],
+      "image": "./assets/images/cover-01-prompting.webp",
+      "url": "https://www.youtube.com/watch?v=IZPrNY1I1NE"
+    },
+    {
+      "id": "2026-12-28-10",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "使用技巧",
+      "title": "GitHub 開源加速 glimmer-turbo：單張 RTX 3090 跑 Muse Glimmer 1.5 提速 1.7～2.1 倍",
+      "summary": "針對希望在 24 GB 顯卡流暢運行 Muse Glimmer 1.5 的開發者，NevermindNilas 開源 MIT 授權的 llama.cpp 補丁與基準測試套件 glimmer-turbo：透過緊湊 INT4 張量核心（每區塊由 144 位元組縮減至 133 位元組）、無損 DFlash-2 草稿樹（單步平行驗證 16～32 條分支）與 q8_0 融合快取核心，於 RTX 3090 實測程式編輯達 253 tok/s、整體平均 192 tok/s（原版 113 tok/s），且伺服器 VRAM 降至約 17.9～20.2 GiB。",
+      "tags": ["glimmer-turbo", "llama.cpp", "RTX 3090"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://github.com/NevermindNilas/glimmer-turbo"
+    },
+    {
+      "id": "2026-12-28-11",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源技能包 universal-video-skills：專為 Muse Video 2 打造的 12 合一分鏡、接續鏈與成本控管工作流",
+      "summary": "svenkatreddy 發布 MIT 授權的跨代理影片製作技能套件（支援 npx skills add 一鍵安裝至 Muse 與多款 AI 代理），將提示語法、角色設定表與審核閘門與特定模型解耦，並內建專用 muse-video-2 技能：涵蓋多鏡頭提示詞、角色與參考圖資產庫、片段延長接續鏈（extension chains）、既有影片編修、原生對白與每秒生成成本控管，最後串接 video-qa 逐幀檢查與 ffmpeg 拼接交付。",
+      "tags": ["Muse Video 2", "SKILL.md", "分鏡工作流"],
+      "image": "./assets/images/topic-workflow-skill.webp",
+      "url": "https://github.com/svenkatreddy/universal-video-skills"
+    },
+    {
+      "id": "2026-12-28-12",
+      "date": "2026-12-28",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源防護技能 anti-slop：示範透過 MUSE_EXPERIMENTAL_PLUGINS 接入 Muse Code 過濾 AI 樣板介面與空話",
+      "summary": "miqdadbadjuber 開源的 MIT 授權 40 條品質過濾規則與 7 項隨需 SKILL.md 技能（含 UI、文案、無障礙、RWD 版面、程式註解清理與像素比對），搭配專案 DESIGN.md 強制移除「NEXT-GEN AI」假數據卡片與千篇一律的 AI 腔。文件並實證在 Muse Code 啟用實驗性外掛機制（Windows PowerShell 設 $env:MUSE_EXPERIMENTAL_PLUGINS = \"1\"）執行 muse plugins marketplace add 與 approve contrast MCP Server 的完整流程。",
+      "tags": ["Muse Code", "Plugin機制", "DESIGN.md"],
+      "image": "./assets/images/cover-04-skillmd.webp",
+      "url": "https://github.com/miqdadbadjuber/anti-slop"
     }
   ]
 }
