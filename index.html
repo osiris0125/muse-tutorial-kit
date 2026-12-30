@@ -79,9 +79,19 @@ section{padding:clamp(28px,4vw,48px) 0 8px;scroll-margin-top:76px}
 .result-count{font-weight:700;color:var(--ink)}
 mark{background:#fde68a;color:inherit;padding:0 1px;border-radius:2px}
 .empty{background:#fff;border:1px dashed var(--control-border);border-radius:var(--radius-card);padding:28px;text-align:center}
-footer{background:var(--footer-bg);color:var(--footer-muted);margin-top:56px;padding:40px 0}
-footer .brand{color:var(--footer-ink)}footer a{color:var(--footer-ink)}
-footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
+footer{background:var(--footer-bg);color:var(--footer-muted);margin-top:56px;padding:48px 0 0}
+footer a{color:var(--footer-ink);text-decoration:none}
+footer a:hover{text-decoration:underline}
+.footer-cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px 40px;padding-bottom:36px}
+@media (max-width:960px){.footer-cols{grid-template-columns:1fr 1fr}}
+.footer-brand{font-family:var(--font-serif);font-size:1.35rem;font-weight:700;letter-spacing:.04em;color:var(--footer-ink)}
+.footer-desc{margin:10px 0 0;max-width:34em;line-height:1.7;font-size:.94rem}
+.footer-col h3{margin:4px 0 14px;font-size:.82rem;font-weight:700;letter-spacing:.18em;color:var(--footer-muted);text-transform:uppercase}
+.footer-col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.footer-link-sub{display:block;margin-top:2px;font-size:.82rem;color:var(--footer-muted)}
+.footer-bottom{border-top:1px solid rgba(250,247,242,.18);padding:18px 0 22px;display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:center;text-align:center;font-size:.88rem}
+.footer-bottom p{margin:0}
+@media (max-width:720px){.footer-cols{grid-template-columns:1fr;gap:28px}.footer-bottom{flex-direction:column;align-items:center;gap:6px}}
 
 :root{--max-read:720px;--code-bg:#121722}
 /* 學習路線 / FAQ */
@@ -96,8 +106,8 @@ footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
 .faq details+details{border-top:1px solid var(--hairline)}
 .faq summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:28px}
 .faq p{margin:8px 0 2px;color:var(--ink-muted)}
-.footer-guides button{background:none;border:0;padding:2px;color:var(--footer-ink);font:inherit;cursor:pointer}
-.footer-guides button:hover{text-decoration:underline}
+.footer-col button{background:none;border:0;padding:0;color:var(--footer-ink);font:inherit;cursor:pointer;text-align:left}
+.footer-col button:hover{text-decoration:underline}
 /* 章節閱讀器（沿用 V2 資料與路由） */
 .view-section{display:none}
 .view-section.active{display:block}
@@ -296,13 +306,29 @@ footer .cols{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between}
     </div>
 </main>
 
-<footer><div class="wrap cols">
-<div><a class="brand" href="#home" data-route="home">MUSE 教學誌</a>
-<p>獨立編選的繁體中文 Muse 實戰教學，非 Meta 官方網站。</p></div>
-<div><p><a href="https://github.com/osiris0125/muse-tutorial-kit" target="_blank" rel="noopener">GitHub：osiris0125/muse-tutorial-kit</a><br>
-<a href="https://muse.ai/" target="_blank" rel="noopener">Muse 官方網站</a></p>
-<p class="footer-guides"><button type="button" data-route="guide-00">00 路線圖</button>・<button type="button" data-route="guide-01">01 入門</button>・<button type="button" data-route="guide-02">02 連接器</button>・<button type="button" data-route="guide-03">03 Skill</button>・<button type="button" data-route="guide-04">04 SKILL.md</button>・<button type="button" data-route="guide-05">05 資源庫</button></p>
-<p id="footer-updated"></p></div>
+<footer><div class="wrap">
+<div class="footer-cols">
+<div><a class="footer-brand" href="#home" data-route="home">MUSE 教學誌</a>
+<p class="footer-desc">由作者本人蒐集資料、整理製作的繁體中文 Muse 實戰知識站：教學、Skill、連接器與最新實戰。非 Meta 官方網站。</p></div>
+<nav class="footer-col" aria-label="網站導覽"><h3>網站導覽</h3>
+<ul><li><a href="#guides">教學</a></li>
+<li><a href="#categories">Skill 庫</a></li>
+<li><a href="#prompts">提示詞範本</a></li>
+<li><a href="#updates">最新實戰</a></li></ul></nav>
+<nav class="footer-col" aria-label="實戰指南"><h3>實戰指南</h3>
+<ul><li><button type="button" data-route="guide-00">00 路線圖</button></li>
+<li><button type="button" data-route="guide-01">01 入門</button></li>
+<li><button type="button" data-route="guide-02">02 連接器</button></li>
+<li><button type="button" data-route="guide-03">03 Skill</button></li>
+<li><button type="button" data-route="guide-04">04 SKILL.md</button></li>
+<li><button type="button" data-route="guide-05">05 資源庫</button></li></ul></nav>
+<div class="footer-col"><h3>外部連結</h3>
+<ul><li><a href="https://github.com/osiris0125/muse-tutorial-kit" target="_blank" rel="noopener">本站 GitHub 原始碼<span class="footer-link-sub">osiris0125/muse-tutorial-kit</span></a></li>
+<li><a href="https://muse.ai/" target="_blank" rel="noopener">Muse 官方網站<span class="footer-link-sub">muse.ai</span></a></li></ul></div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 藍繪工作坊 · 由 OSIRIS 製作與維護</p>
+</div>
 </div></footer>
 <div id="toast" class="toast" role="status" aria-live="polite">已複製到剪貼簿</div>
 
@@ -383,7 +409,6 @@ const UPDATES_PREVIEW=8;
 const updToggle=document.getElementById("updates-toggle");
 function renderUpdates(){
 document.getElementById("updates-note").textContent=`共 ${UPDATES.length} 筆・最後更新 ${UPDATES_DATA.lastUpdated}・每週整理、審核後上站`;
-document.getElementById("footer-updated").textContent="最新實戰最後更新："+UPDATES_DATA.lastUpdated;
 document.getElementById("update-list").innerHTML=UPDATES.map((u,i)=>`
 <li${i>=UPDATES_PREVIEW?" hidden":""}><a href="${esc(u.url)}" target="_blank" rel="noopener"><time datetime="${u.date}">${u.date}</time>
 <span class="t">${esc(u.title)}</span><span class="s">${esc(u.updateCategory)}・來源：${esc(u.source)}${u.tags.length?"・"+u.tags.map(esc).join("／"):""}</span></a></li>`).join("");
