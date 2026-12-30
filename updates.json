@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-30",
   "siteUrl": "https://muse-tutorial-kit.pages.dev",
   "sources": [
     "X (Twitter)",
@@ -645,7 +645,39 @@
       "tags": ["Muse Code", "Plugin機制", "DESIGN.md"],
       "image": "./assets/images/cover-04-skillmd.webp",
       "url": "https://github.com/miqdadbadjuber/anti-slop"
+    },
+    {
+      "id": "2026-12-30-01",
+      "date": "2026-12-30",
+      "source": "GitHub / 實測部落格",
+      "category": "使用技巧",
+      "title": "GitHub 爆紅語音電腦操控 Freefall：用說的看螢幕幫你點、打字、捲動",
+      "summary": "walidboulanouar 開源的 computer-use 代理（Python／Swift、MIT 授權，Mac 為主，Windows／Linux 為預覽版）：你用說的，它看著螢幕幫你點、打字、捲動操作電腦。不綁單一模型，OpenAI、Gemini、OpenRouter 或本機模型都能接，還有 MCP 讓其他代理驅動它。星數約 42,690（2026-12-25 快照，12/18–12/25 七天 +16,961）。提醒：它會看螢幕，權限要想清楚再給。",
+      "tags": ["Freefall", "語音操控", "MCP"],
+      "image": "./assets/images/cover-lead-muse-vm.webp",
+      "url": "https://github.com/walidboulanouar/freefall"
+    },
+    {
+      "id": "2026-12-30-02",
+      "date": "2026-12-30",
+      "source": "GitHub / 實測部落格",
+      "category": "Skill",
+      "title": "GitHub 開源代理 3D 建模引擎 Sculta：不用開 Blender，指令就能建模型",
+      "summary": "wrong-nebula 開源的輕量 3D 建模引擎（Rust、GPL-3.0），專為 AI 代理設計，提供 CLI 與 MCP server：代理寫幾行指令就能建出模型、檢查、匯出，體積小、不用 GPU，是學「怎麼把專業工具做成代理能用的介面」的好範例。星數約 37,527（2026-12-25 快照，12/18–12/25 七天 +6,264）。",
+      "tags": ["Sculta", "3D建模", "MCP"],
+      "image": "./assets/images/cover-03-cli.webp",
+      "url": "https://github.com/wrong-nebula/sculta"
+    },
+    {
+      "id": "2026-12-30-03",
+      "date": "2026-12-30",
+      "source": "GitHub / 實測部落格",
+      "category": "使用技巧",
+      "title": "Google Antigravity Cheat Sheet：快捷鍵、slash 指令與 agy CLI 用法速查",
+      "summary": "社群整理的 Antigravity 速查表，桌面 App 與 CLI 分開整理：快捷鍵、slash 指令與 agy CLI 用法一頁查齊，查按鍵不用翻文件，適合 Antigravity 雙開 Muse／Codex 的開發者收藏備查。",
+      "tags": ["Antigravity", "速查表", "agy CLI"],
+      "image": "./assets/images/cover-05-resources.webp",
+      "url": "https://zedginidze.com/antigravity-cheat-sheet/"
     }
   ]
 }
-
